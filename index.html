@@ -3,614 +3,617 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>METMUNC 55</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="METMUNC, the Model United Nations conference of Plainview–Old Bethpage JFK High School.">
+<title>METMUNC 55 · Model UN at Plainview–Old Bethpage</title>
+<meta name="description" content="METMUNC 55, the Model United Nations conference of Plainview–Old Bethpage JFK High School. Saturday, December 20, 8:30 AM to 5:00 PM in Plainview, NY.">
+<meta name="theme-color" content="#0b1633">
+<meta property="og:title" content="METMUNC 55">
+<meta property="og:description" content="Model UN at Plainview–Old Bethpage JFK High School. Saturday, December 20.">
+<meta property="og:image" content="img/metmunc54-14.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/metmunc54-14.jpg">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
 <style>
-/* Layout: glass top bar over a white page; navy hero band; grey section grounds; one view per nav tab. */
+/* METMUNC 55, v2. Editorial: a serif for names and headings, a plain grotesk for facts.
+   Grounds: white paper, cool grey, deep navy. No gold. */
 :root {
-  --bg: #ffffff;
-  --bg-2: #f1f3f6;          /* grey ground */
-  --bg-3: #e4e8ee;          /* deeper grey */
-  --surface: #ffffff;
-  --ink: #0f1a33;
-  --ink-2: #4c5770;
-  --ink-3: #7b8498;
-  --line: rgba(15, 26, 51, 0.10);
-  --navy: #13254d;
-  --navy-2: #1d3466;
-  --navy-ink: #ffffff;
-  --navy-soft: rgba(255, 255, 255, 0.72);
-  --chip: #e6ebf3;
-  --chip-ink: #1d3466;
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-line: rgba(15, 26, 51, 0.08);
-  --focus: #3d6fd8;
-  --spot: rgba(29, 52, 102, 0.08);
-  --shadow: 0 1px 2px rgba(15, 26, 51, 0.06), 0 8px 24px rgba(15, 26, 51, 0.06);
+  --paper: #ffffff;
+  --grey: #eef0f3;
+  --grey-2: #e2e6ec;
+  --ink: #0c1530;
+  --ink-2: #49536b;
+  --ink-3: #6f7890;
+  --line: rgba(12, 21, 48, 0.14);
+  --navy: #0f1f45;
+  --navy-deep: #0b1633;
+  --on-navy: #ffffff;
+  --on-navy-2: rgba(255, 255, 255, 0.68);
+  --navy-line: rgba(255, 255, 255, 0.16);
+  --steel: #a9bbdf;           /* the one light accent, on navy only */
+  --focus: #2f62d0;
 
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif;
-  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);   /* close to a critically damped spring */
-  --radius: 1.25rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 84rem;
+  --nav-h: 4.25rem;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b1222; --bg-2: #111a2e; --bg-3: #1a2540; --surface: #131d33;
-    --ink: #eef1f7; --ink-2: #a9b2c6; --ink-3: #7c869c; --line: rgba(255, 255, 255, 0.10);
-    --navy: #13254d; --navy-2: #1d3466; --navy-ink: #ffffff; --navy-soft: rgba(255, 255, 255, 0.72);
-    --chip: #1f2c4a; --chip-ink: #c9d6f2;
-    --glass: rgba(11, 18, 34, 0.68); --glass-line: rgba(255, 255, 255, 0.08);
-    --spot: rgba(143, 176, 255, 0.10); --focus: #8fb0ff; --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-    color-scheme: dark;
+    --paper: #0a1227; --grey: #0f1932; --grey-2: #16223f;
+    --ink: #eef1f8; --ink-2: #aab3c8; --ink-3: #828ca4; --line: rgba(255, 255, 255, 0.13);
+    --focus: #8fb0ff; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0b1222; --bg-2: #111a2e; --bg-3: #1a2540; --surface: #131d33;
-  --ink: #eef1f7; --ink-2: #a9b2c6; --ink-3: #7c869c; --line: rgba(255, 255, 255, 0.10);
-  --navy: #13254d; --navy-2: #1d3466; --navy-ink: #ffffff; --navy-soft: rgba(255, 255, 255, 0.72);
-  --chip: #1f2c4a; --chip-ink: #c9d6f2;
-  --glass: rgba(11, 18, 34, 0.68); --glass-line: rgba(255, 255, 255, 0.08);
-  --spot: rgba(143, 176, 255, 0.10); --focus: #8fb0ff; --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  color-scheme: dark;
+  --paper: #0a1227; --grey: #0f1932; --grey-2: #16223f;
+  --ink: #eef1f8; --ink-2: #aab3c8; --ink-3: #828ca4; --line: rgba(255, 255, 255, 0.13);
+  --focus: #8fb0ff; color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
 body {
-  margin: 0;
-  font: 400 1rem/1.55 var(--font-text);
-  color: var(--ink);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 0.5rem; }
-
-.wrap {
-  max-width: 70rem; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
-
-/* ---------- Type ---------- */
-.display, h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1.0; letter-spacing: -0.035em; font-weight: 700; }
-h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.028em; font-weight: 700; }
-h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
+button { font: inherit; color: inherit; }
 p { margin: 0; }
-.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-.lede { font-size: 1.15rem; line-height: 1.55; color: var(--ink-2); max-width: 38rem; letter-spacing: -0.005em; }
-.muted { color: var(--ink-2); }
-.prose { display: grid; gap: 1rem; max-width: 40rem; color: var(--ink-2); font-size: 1.05rem; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--paper); color: var(--ink); padding: 0.75rem 1rem; transition: top 150ms var(--ease); }
+.skip:focus { top: 1rem; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- Glass nav ---------- */
-.bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: var(--glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid var(--glass-line);
-}
-.bar-inner { display: flex; align-items: center; gap: 1rem; height: 3.5rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; text-decoration: none; font-size: 1rem; }
-.brand svg { width: 1.6rem; height: 1.6rem; color: var(--navy-2); }
-:root[data-theme="dark"] .brand svg { color: var(--chip-ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand svg { color: var(--chip-ink); } }
-.tabs { display: flex; gap: 0.25rem; margin-left: auto; }
-.tab {
-  position: relative; border: 0; background: none; cursor: pointer;
-  font: 500 0.875rem/1 var(--font-text); color: var(--ink-2);
-  padding: 0.6rem 0.8rem; border-radius: 999px; text-decoration: none;
-  transition: color 150ms ease, background 150ms ease, transform 100ms ease-out;
-}
-.tab:hover { color: var(--ink); }
-.tab:active { transform: scale(0.96); background: var(--bg-3); }
-.tab[aria-current="page"] { color: var(--ink); background: var(--bg-2); }
-.menu-toggle {
-  display: none; margin-left: auto; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  border: 0; background: var(--bg-2); color: var(--ink); cursor: pointer;
-  place-items: center; transition: transform 100ms ease-out;
-}
-.menu-toggle:active { transform: scale(0.92); }
-.menu-toggle svg { width: 1.1rem; height: 1.1rem; }
-
-/* Mobile menu sheet grows from the menu button */
-.sheet {
-  position: fixed; z-index: 25;
-  top: calc(env(safe-area-inset-top, 0px) + 3.75rem);
-  right: max(12px, env(safe-area-inset-right, 0px));
-  width: min(18rem, calc(100vw - 24px));
-  padding: 0.5rem; border-radius: 1.25rem;
-  background: var(--glass);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-line);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-  transform-origin: top right;
-  transform: scale(0.9); opacity: 0; pointer-events: none;
-  transition: transform 350ms var(--ease), opacity 200ms ease;
-}
-.sheet.open { transform: scale(1); opacity: 1; pointer-events: auto; }
-.sheet .tab { display: block; width: 100%; text-align: left; padding: 0.85rem 1rem; font-size: 1rem; }
-@media (max-width: 760px) {
-  .tabs { display: none; }
-  .menu-toggle { display: grid; }
-}
+/* ---------- Type scale ---------- */
+.h2 { font-size: clamp(2.4rem, 5.6vw, 4.75rem); line-height: 1; letter-spacing: -0.025em; }
+.h2 em, .h1 em { font-style: italic; }
+.lead { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; color: var(--ink-2); max-width: 34rem; }
+.label { font: 500 0.8125rem/1.3 var(--sans); letter-spacing: 0.01em; color: var(--ink-3); }
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-  padding: 0.8rem 1.35rem; border-radius: 999px; border: 0; cursor: pointer;
-  font: 600 0.95rem/1 var(--font-text); letter-spacing: -0.005em; text-decoration: none;
-  transition: transform 100ms ease-out, background 200ms ease, box-shadow 200ms ease;
+  --bg: var(--ink); --fg: var(--paper);
+  position: relative; display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 3rem; padding: 0 1.35rem; border-radius: 999px; border: 1px solid transparent;
+  background: var(--bg); color: var(--fg); text-decoration: none; cursor: pointer;
+  font: 500 0.95rem/1 var(--sans); letter-spacing: 0.005em; overflow: hidden; isolation: isolate;
+  transition: transform 150ms var(--ease), border-color 200ms var(--ease), color 300ms var(--ease);
 }
-.btn:active { transform: scale(0.97); }
-.btn-light { background: #ffffff; color: #13254d; }
-.btn-light:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
-.btn-ghost { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
-.btn-navy { background: var(--navy); color: var(--navy-ink); }
-.btn-navy:hover { background: var(--navy-2); }
-.btn-soft { background: var(--chip); color: var(--chip-ink); }
-.btn-sm { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+.btn::before {   /* a fill that rises from the foot on hover */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--fill, rgba(255, 255, 255, 0.14));
+  transform: translateY(101%); transition: transform 420ms var(--ease-out);
+}
+.btn svg { width: 1rem; height: 1rem; flex: none; transition: transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover::before { transform: none; }
+  .btn:hover svg { transform: translateX(3px); }
+}
+.btn:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
+.btn-light { --bg: #ffffff; --fg: var(--navy-deep); --fill: #dfe6f3; }
+.btn-line { --bg: transparent; --fg: #ffffff; border-color: rgba(255, 255, 255, 0.45); --fill: rgba(255, 255, 255, 0.12); }
+.btn-line:hover { border-color: #ffffff; }
+.btn-ink { --bg: var(--ink); --fg: var(--paper); --fill: var(--navy); }
+.btn-quiet { --bg: transparent; --fg: var(--ink); border-color: var(--line); --fill: var(--grey); min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
+.link { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; transition: background-size 350ms var(--ease-out); padding-bottom: 1px; }
+.link:hover { background-size: 100% 1px, 100% 1px; }
 
-/* ---------- Views ---------- */
-.view { animation: enter 450ms var(--ease) both; }
-@keyframes enter { from { opacity: 0.001; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-section { padding-block: clamp(3.5rem, 8vw, 6rem); }
-.alt { background: var(--bg-2); }
-.sec-head { display: grid; gap: 0.6rem; margin-bottom: 2.25rem; }
-.sec-head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px); color: #ffffff;
+  transition: transform 500ms var(--ease-out), color 300ms var(--ease);
+}
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transition: opacity 300ms var(--ease);
+}
+.nav.solid { color: var(--ink); }
+.nav.solid::before { opacity: 1; }
+.nav.away { transform: translateY(-100%); }
+.nav-in { height: 100%; display: flex; align-items: center; gap: 2rem; }
+.mark { display: inline-flex; align-items: baseline; gap: 0.45rem; text-decoration: none; font-family: var(--serif); font-size: 1.35rem; letter-spacing: -0.01em; line-height: 1; }
+.mark b { font-weight: 500; }
+.mark span { font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.7; }
+.nav-links { display: flex; gap: 1.6rem; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+.nav-links a { position: relative; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.5rem 0; opacity: 0.86; transition: opacity 150ms var(--ease); }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 350ms var(--ease-out); }
+.nav-links a:hover, .nav-links a[aria-current="true"] { opacity: 1; }
+.nav-links a:hover::after, .nav-links a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+.nav .btn { min-height: 2.5rem; font-size: 0.875rem; padding: 0 1.1rem; }
+.nav .btn-light { transition: transform 150ms var(--ease), background 300ms var(--ease), color 300ms var(--ease); }
+.nav.solid .btn-light { --bg: var(--ink); --fg: var(--paper); --fill: var(--navy); }
+.burger { display: none; margin-left: auto; width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; position: relative; z-index: 2; }
+.burger i { position: absolute; left: 0.65rem; right: 0.65rem; height: 1.5px; background: currentColor; transition: transform 450ms var(--ease-out), top 450ms var(--ease-out); }
+.burger i:first-child { top: 1.05rem; } .burger i:last-child { top: 1.6rem; }
+.menu-open .burger i:first-child { top: 1.33rem; transform: rotate(45deg); }
+.menu-open .burger i:last-child { top: 1.33rem; transform: rotate(-45deg); }
 
-/* Page header (non-home views) */
-.page-head { background: var(--bg-2); padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 3rem); }
-.page-head .wrap { display: grid; gap: 0.9rem; }
+.menu {
+  position: fixed; inset: 0; z-index: 45; background: var(--navy-deep); color: #ffffff;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 1.5rem) var(--gutter) 2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: clip-path 650ms var(--ease-out), visibility 0s 650ms;
+}
+.menu-open .menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 650ms var(--ease-out), visibility 0s; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.menu a.m { display: block; overflow: hidden; text-decoration: none; font-family: var(--serif); font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+.menu a.m span { display: block; transform: translateY(105%); transition: transform 700ms var(--ease-out); }
+.menu-open .menu a.m span { transform: none; }
+.menu li:nth-child(2) a span { transition-delay: 40ms; } .menu li:nth-child(3) a span { transition-delay: 80ms; }
+.menu li:nth-child(4) a span { transition-delay: 120ms; } .menu li:nth-child(5) a span { transition-delay: 160ms; }
+.menu li:nth-child(6) a span { transition-delay: 200ms; }
+.menu-foot { color: var(--on-navy-2); font-size: 0.9rem; display: grid; gap: 0.25rem; }
+.menu-open { overflow: hidden; }
+.menu-open .nav { color: #ffffff; transform: none; }
+.menu-open .nav::before { opacity: 0; }
+@media (max-width: 900px) {
+  .nav-links, .nav .btn { display: none; }
+  .burger { display: block; }
+}
 
 /* ---------- Hero ---------- */
-.hero {
-  position: relative; overflow: hidden; color: #ffffff;
+.hero { position: relative; min-height: 100svh; color: #ffffff; background: var(--navy-deep); overflow: hidden; display: flex; isolation: isolate; }
+.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform-origin: 50% 60%; will-change: transform; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(48rem 28rem at 100% 0%, rgba(140, 165, 215, 0.28), transparent 60%),
-    linear-gradient(180deg, #0d1b3a 0%, #13254d 100%);
-  padding-block: clamp(3.5rem, 9vw, 6.5rem);
+    linear-gradient(180deg, rgba(8, 16, 38, 0.55) 0%, rgba(8, 16, 38, 0.15) 28%, rgba(8, 16, 38, 0.35) 55%, rgba(8, 16, 38, 0.94) 100%),
+    linear-gradient(90deg, rgba(8, 16, 38, 0.45), transparent 60%);
 }
-.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.hero-copy { display: grid; gap: 1.4rem; min-width: 0; }
-.hero .eyebrow { color: rgba(255, 255, 255, 0.65); }
-.hero .lede { color: rgba(255, 255, 255, 0.78); }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.pill {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500;
-  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+.hero-shade { position: absolute; inset: 0; z-index: -1; background: var(--navy-deep); opacity: 0; pointer-events: none; }
+.hero .wrap { display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--nav-h) + 2rem); padding-bottom: clamp(1.75rem, 4vw, 3.25rem); }
+.hero-school { font-size: 0.95rem; color: rgba(255, 255, 255, 0.82); margin-bottom: clamp(0.75rem, 2vw, 1.25rem); max-width: 30rem; }
+.h1 { font-size: min(12.6vw, 16rem); white-space: nowrap; line-height: 0.86; letter-spacing: -0.045em; margin-left: -0.04em; }
+.h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.1em; margin: 0 -0.04em -0.1em; }
+.h1 .w > span { display: inline-block; }
+.hero-low { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-top: clamp(1.5rem, 3.5vw, 2.75rem); padding-top: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid rgba(255, 255, 255, 0.28); }
+.hero-lead { font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; color: rgba(255, 255, 255, 0.88); max-width: 31rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+.facts div { padding: 0 1.1rem; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.facts dt { font-size: 0.8rem; color: rgba(255, 255, 255, 0.62); margin-bottom: 0.35rem; }
+.facts dd { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.9vw, 1.65rem); line-height: 1.15; letter-spacing: -0.01em; }
+.countdown { font-size: 0.875rem; color: var(--steel); margin-top: 1.25rem; padding-left: 1.1rem; display: flex; align-items: center; gap: 0.55rem; }
+.countdown::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--steel); }
+@media (max-width: 700px) { .h1 { font-size: 16.5vw; white-space: normal; } }
+@media (max-width: 900px) {
+  .hero-low { grid-template-columns: 1fr; }
+  .facts div:first-child { padding-left: 0; border-left: 0; }
+  .countdown { padding-left: 0; }
 }
-.pill svg { width: 1rem; height: 1rem; opacity: 0.8; }
-.cta { display: flex; gap: 0.7rem; flex-wrap: wrap; }
-.countdown { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.tick {
-  min-width: 5.2rem; padding: 0.85rem 1rem; border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+@media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
+  .facts div:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
-.tick b { display: block; font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.tick span { display: block; margin-top: 0.4rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-.hero-photo { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.14); }
 
-/* Photo placeholder frame */
-.photo { background: var(--bg-2); color: var(--ink-3); aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; overflow: hidden; }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.photo-empty { display: grid; justify-items: center; gap: 0.6rem; font-size: 0.875rem; font-weight: 500; }
-.photo-empty svg { width: 2.25rem; height: 2.25rem; opacity: 0.7; }
-.hero-photo .photo { background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.6); }
-.photo-cap { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.6rem; }
+/* ---------- Sections ---------- */
+.sec { padding-block: clamp(5rem, 11vw, 9.5rem); }
+.sec-grey { background: var(--grey); }
+.sec-navy { background: var(--navy); color: var(--on-navy); }
+.sec-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.sec-top .lead { justify-self: end; }
+@media (max-width: 900px) { .sec-top { grid-template-columns: 1fr; } .sec-top .lead { justify-self: start; } }
 
-/* ---------- Stats ---------- */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-.stat { background: var(--surface); padding: 1.6rem 1.5rem; display: grid; gap: 0.2rem; }
-.stat b { font: 700 clamp(2.2rem, 5vw, 3.25rem)/1 var(--font-display); letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.stat span { color: var(--ink-2); font-weight: 500; }
-
-/* Notice */
-.notice { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem 1.4rem; border-radius: var(--radius); background: var(--chip); color: var(--chip-ink); }
-.notice svg { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
-.notice b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
-.notice p { color: inherit; opacity: 0.85; }
+/* About: a statement that lights up word by word as it scrolls past */
+.statement { font-family: var(--serif); font-size: clamp(1.9rem, 4.2vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; max-width: 62rem; }
+.statement .sw { transition: color 250ms linear; }
+.motion .statement .sw { color: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
+.motion .statement .sw.on { color: var(--ink); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(3.5rem, 8vw, 6.5rem); align-items: start; }
+.about-text { display: grid; gap: 1.1rem; color: var(--ink-2); font-size: 1.05rem; max-width: 34rem; }
+.frame { position: relative; overflow: hidden; background: var(--grey-2); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.about-photo { aspect-ratio: 3 / 2; }
+.rule-note { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; padding-top: 1.25rem; margin-top: 0.75rem; border-top: 1px solid var(--line); color: var(--ink); }
+.rule-note svg { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; }
+.rule-note p { color: var(--ink-2); }
+.rule-note b { display: block; color: var(--ink); font-weight: 500; }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Committees ---------- */
-.seg {
-  position: relative; display: inline-grid; justify-self: start; grid-auto-flow: column; grid-auto-columns: 1fr;
-  padding: 0.25rem; border-radius: 999px; background: var(--bg-3);
+.filter { position: relative; display: inline-flex; gap: 0.25rem; padding: 0.3rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 1.75rem; }
+.filter button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: var(--ink-2); transition: color 300ms var(--ease); }
+.filter button[aria-pressed="true"] { color: var(--paper); }
+.filter-thumb { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0; border-radius: 999px; background: var(--ink); transition: transform 500ms var(--ease-out), width 500ms var(--ease-out); }
+.com-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.com { border-bottom: 1px solid var(--line); position: relative; }
+.com-row {
+  position: relative; width: 100%; display: grid; grid-template-columns: 3.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) 6.5rem 2.5rem; gap: 1rem; align-items: center;
+  padding: 1.35rem 0; border: 0; background: none; text-align: left; cursor: pointer; isolation: isolate;
 }
-.seg-thumb {
-  position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; border-radius: 999px;
-  background: var(--surface); box-shadow: 0 1px 3px rgba(15, 26, 51, 0.15);
-  transition: transform 380ms var(--ease), width 380ms var(--ease);
-}
-.seg button {
-  position: relative; z-index: 1; border: 0; background: none; cursor: pointer;
-  padding: 0.55rem 1.1rem; border-radius: 999px; white-space: nowrap;
-  font: 600 0.85rem/1 var(--font-text); color: var(--ink-2);
-  transition: color 200ms ease, transform 100ms ease-out;
-}
-.seg button:active { transform: scale(0.96); }
-.seg button[aria-pressed="true"] { color: var(--ink); }
-
-.com-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: start; }
-.com {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  transition: box-shadow 300ms var(--ease), transform 100ms ease-out;
-}
-.com:hover { box-shadow: var(--shadow); }
-.com-btn {
-  width: 100%; display: grid; gap: 0.75rem; text-align: left; cursor: pointer;
-  padding: 1.35rem 1.4rem; border: 0; background: none; color: inherit; font: inherit; border-radius: var(--radius);
-  transition: transform 100ms ease-out;
-}
-.com-btn:active { transform: scale(0.985); }
-.com-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--chip); color: var(--chip-ink); }
-.tag.b2 { background: var(--navy); color: var(--navy-ink); }
-.com-name { font: 700 1.6rem/1.1 var(--font-display); letter-spacing: -0.025em; }
-.com-full { color: var(--ink-3); font-size: 0.875rem; margin-top: -0.4rem; }
-.com-count { color: var(--ink-2); font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
-.chev { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); transition: transform 380ms var(--ease); }
-.chev svg { width: 0.9rem; height: 0.9rem; }
-.com.open .chev { transform: rotate(180deg); }
-.com-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 380ms var(--ease); }
+.com-row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: var(--paper); transform: scaleY(0); transform-origin: bottom; transition: transform 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .com-row:hover::before { transform: scaleY(1); } }
+.com.open .com-row::before { transform: scaleY(1); }
+.com-no { font-size: 0.85rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.com-name { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; transition: transform 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .com-row:hover .com-name { transform: translateX(0.4rem); } }
+.com-full { color: var(--ink-2); font-size: 0.95rem; }
+.com-block { font-size: 0.8rem; font-weight: 500; color: var(--ink-2); justify-self: start; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+.com-plus { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform 500ms var(--ease-out), background 300ms var(--ease), color 300ms var(--ease); }
+.com-plus svg { width: 0.85rem; height: 0.85rem; }
+.com.open .com-plus { transform: rotate(45deg); background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.com-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 550ms var(--ease-out); }
 .com.open .com-body { grid-template-rows: 1fr; }
 .com-body > div { overflow: hidden; min-height: 0; }
-.topics { list-style: none; margin: 0; padding: 0 1.4rem 1.35rem; display: grid; gap: 0.6rem; }
-.topic { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.8rem 0.9rem; border-radius: 0.9rem; background: var(--bg-2); }
-.topic > span:first-child { min-width: 0; font-weight: 500; font-size: 0.95rem; line-height: 1.35; }
+.topics { list-style: none; margin: 0; padding: 0 0 1.6rem calc(3.5rem + 1rem); display: grid; gap: 0.5rem; max-width: 52rem; }
+.topic { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; background: var(--grey); border-radius: 0.6rem; }
+.topic span { color: var(--ink-2); }
+.com[hidden] { display: none; }
+@media (max-width: 900px) {
+  .com-row { grid-template-columns: 2.25rem minmax(0, 1fr) auto 2.5rem; row-gap: 0.2rem; }
+  .com-full { grid-column: 2 / 3; grid-row: 2; font-size: 0.875rem; }
+  .com-block { grid-column: 3; grid-row: 1; }
+  .com-plus { grid-column: 4; grid-row: 1 / 3; }
+  .topics { padding-left: calc(2.25rem + 1rem); }
+}
+@media (max-width: 480px) { .com-block { display: none; } .com-row { grid-template-columns: 2rem minmax(0, 1fr) 2.5rem; } .com-plus { grid-column: 3; } .topics { padding-left: 0; } }
+
+/* ---------- The day (pinned photo chapters) ---------- */
+.day { position: relative; background: var(--navy-deep); color: #ffffff; }
+.day-intro { padding-block: clamp(5rem, 11vw, 9rem) clamp(2.5rem, 5vw, 4rem); }
+.day-intro .lead { color: var(--on-navy-2); }
+.chapters { position: relative; height: calc(var(--n, 4) * 85svh + 100svh); }
+.chapters-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.ch-photo { position: absolute; inset: 0; overflow: hidden; }
+.ch-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.ch-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 16, 38, 0.8), rgba(8, 16, 38, 0) 55%); }
+.motion .ch-photo:not(:first-child) { clip-path: inset(100% 0 0 0); }
+.ch-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+.ch-panel .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.ch-texts { position: relative; min-height: 11rem; }
+.ch-text { position: absolute; left: 0; bottom: 0; max-width: 34rem; }
+.ch-text .when { font-size: 0.85rem; color: var(--steel); margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+.ch-text h3 { font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+.ch-text p { color: rgba(255, 255, 255, 0.82); font-size: 1.05rem; }
+.motion .ch-text:not(:first-child) { opacity: 0; transform: translateY(1.5rem); }
+.ch-count { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; gap: 0.75rem; font-variant-numeric: tabular-nums; }
+.ch-bar { width: 7rem; height: 2px; background: rgba(255, 255, 255, 0.22); position: relative; overflow: hidden; }
+.ch-bar i { position: absolute; inset: 0; background: #ffffff; transform-origin: left; transform: scaleX(0.25); }
+/* Without motion: the chapters stand side by side */
+html:not(.motion) .chapters { height: auto; }
+html:not(.motion) .chapters-stage { position: static; height: auto; overflow: visible; }
+html:not(.motion) .ch-photos { display: none; }
+html:not(.motion) .ch-panel { position: static; }
+html:not(.motion) .ch-panel .wrap { grid-template-columns: 1fr; padding-bottom: clamp(4rem, 8vw, 7rem); }
+html:not(.motion) .ch-texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem; min-height: 0; }
+html:not(.motion) .ch-text { position: static; }
+html:not(.motion) .ch-text::before { content: ""; display: block; aspect-ratio: 3 / 2; margin-bottom: 1.1rem; background: var(--img) center / cover; }
+html:not(.motion) .ch-count { display: none; }
+html:not(.motion) .ch-text h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
 
 /* ---------- Schedule ---------- */
-.sched-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--ink-2); }
-.sched-meta b { color: var(--ink); }
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.slot { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.slot time { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; }
-.slot b { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -0.01em; }
-.slot.session b::after { content: "Committee"; margin-left: 0.6rem; font: 600 0.65rem/1 var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--chip); color: var(--chip-ink); vertical-align: 0.2em; }
-.block-list { color: var(--ink-2); font-size: 0.95rem; }
-@media (max-width: 520px) { .slot { grid-template-columns: 1fr; gap: 0.2rem; } }
+.sched-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1rem; color: var(--ink-2); }
+.blocks { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+.block-head h3 { white-space: nowrap; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.02em; }
+.block-head p { color: var(--ink-3); font-size: 0.875rem; text-align: right; max-width: 18rem; }
+.slots { list-style: none; margin: 0; padding: 0; }
+.slot { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid var(--line); position: relative; transition: color 250ms var(--ease); }
+.slot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; bottom: -1px; background: var(--grey); z-index: -1; opacity: 0; transition: opacity 250ms var(--ease); }
+.slots { position: relative; z-index: 0; }
+.slot.lit::before { opacity: 1; }
+.slot time { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 0.95rem; padding-left: 0.5rem; }
+.slot b { font-weight: 500; font-size: 1.05rem; }
+.slot.session b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; letter-spacing: -0.01em; }
+@media (max-width: 900px) { .blocks { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .slot { grid-template-columns: 1fr; gap: 0.15rem; } .slot time { padding-left: 0; } }
 
-/* ---------- Cards / grids ---------- */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.two > * { min-width: 0; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: grid; gap: 0.6rem; align-content: start; }
-.card .icon { width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; display: grid; place-items: center; background: var(--chip); color: var(--chip-ink); }
-.card .icon svg { width: 1.25rem; height: 1.25rem; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.gallery .photo:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-.sched-photo { margin: 0; }
-.sched-photo .photo { border-radius: var(--radius); aspect-ratio: 3 / 2; }
-.gallery .photo { border-radius: var(--radius); border: 1px solid var(--line); }
-
-/* Contact rows */
-.contact-list { display: grid; gap: 0.75rem; }
-.contact-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
-.contact-row .label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
-.contact-row .value { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
-.contact-row > div { min-width: 0; flex: 1; display: grid; gap: 0.15rem; }
-.copy { flex: none; }
-
-/* Footer */
-footer { background: var(--navy); color: var(--navy-soft); padding-block: 2.5rem; font-size: 0.9rem; }
-.foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
-footer .brand { color: #ffffff; }
-footer .brand svg { color: #ffffff; }
-footer a { color: #ffffff; }
-.credit { flex-basis: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
-
-.toast {
-  position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 40;
-  transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
-  padding: 0.7rem 1.1rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 0.9rem;
-  transition: transform 350ms var(--ease), opacity 200ms ease;
+/* ---------- Photos ---------- */
+.photos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.5rem, 1.2vw, 1rem); }
+.ph { grid-column: span 4; aspect-ratio: 3 / 2; border: 0; padding: 0; cursor: zoom-in; display: block; }
+.ph:nth-child(1) { grid-column: span 7; grid-row: span 2; aspect-ratio: auto; }
+.ph:nth-child(2), .ph:nth-child(3) { grid-column: span 5; }
+.ph:nth-child(4), .ph:nth-child(5) { grid-column: span 6; }
+@media (hover: hover) and (pointer: fine) { .ph:hover img, .about-photo:hover img { transform: scale(1.03); } }
+@media (max-width: 700px) {
+  .photos { grid-template-columns: 1fr 1fr; }
+  .ph, .ph:nth-child(n) { grid-column: span 1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .ph:nth-child(1), .ph:nth-child(6) { grid-column: span 2; }
 }
+.lightbox { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: max(1rem, 4vw); visibility: hidden; }
+.lightbox.on { visibility: visible; }
+.lb-bg { position: absolute; inset: 0; background: rgba(6, 12, 28, 0.92); opacity: 0; transition: opacity 450ms var(--ease); }
+.lightbox.on .lb-bg { opacity: 1; }
+.lb-img { position: relative; max-width: min(100%, 72rem); max-height: 86vh; width: auto; height: auto; transform-origin: 0 0; }
+.lb-close { position: absolute; top: max(1rem, env(safe-area-inset-top, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); z-index: 2; }
+.lb-close.btn { --bg: rgba(255, 255, 255, 0.1); --fg: #ffffff; border-color: rgba(255, 255, 255, 0.3); opacity: 0; transition: opacity 300ms var(--ease), transform 150ms var(--ease); }
+.lightbox.on .lb-close { opacity: 1; }
+.lb-nav { position: absolute; bottom: max(1rem, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 2; opacity: 0; transition: opacity 300ms var(--ease); }
+.lightbox.on .lb-nav { opacity: 1; }
+.lb-nav .btn { --bg: rgba(255, 255, 255, 0.1); --fg: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
+
+/* ---------- Delegates ---------- */
+.info { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.info-item { padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem) 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.7rem; align-content: start; }
+.info-item:nth-child(even) { padding-left: clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--line); }
+.info-item h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.015em; }
+.info-item p { color: var(--ink-2); max-width: 30rem; }
+.info-item .btn { justify-self: start; margin-top: 0.5rem; }
+@media (max-width: 760px) { .info { grid-template-columns: 1fr; } .info-item:nth-child(even) { padding-left: 0; border-left: 0; } }
+
+/* ---------- Contact + footer ---------- */
+.foot { background: var(--navy-deep); color: #ffffff; padding-top: clamp(5rem, 11vw, 9rem); overflow: hidden; }
+.foot .lead { color: var(--on-navy-2); }
+.contacts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--navy-line); }
+.contact { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid var(--navy-line); }
+.contact .k { color: var(--on-navy-2); font-size: 0.9rem; }
+.contact .v { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.9rem); letter-spacing: -0.01em; overflow-wrap: anywhere; line-height: 1.2; }
+.contact .v a { text-decoration: none; }
+.contact .btn { --bg: transparent; --fg: #ffffff; border-color: var(--navy-line); --fill: rgba(255, 255, 255, 0.1); min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
+@media (max-width: 640px) { .contact { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.15rem; } .contact .k { grid-column: 1 / -1; } }
+.wordmark { font-family: var(--serif); font-size: min(15.6vw, 16rem); line-height: 0.8; letter-spacing: -0.05em; color: rgba(255, 255, 255, 0.95); margin: clamp(4rem, 9vw, 7rem) 0 0 -0.05em; white-space: nowrap; user-select: none; }
+.wordmark span { display: inline-block; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--navy-line); color: var(--on-navy-2); font-size: 0.875rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 90; transform: translate(-50%, 200%); opacity: 0; padding: 0.75rem 1.15rem; border-radius: 999px; background: #ffffff; color: var(--navy-deep); font-weight: 500; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); transition: transform 500ms var(--ease-out), opacity 300ms var(--ease); pointer-events: none; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-@media (max-width: 860px) {
-  .hero-grid, .two { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery .photo:first-child { grid-row: auto; aspect-ratio: 3 / 2; }
-}
-@media (max-width: 520px) {
-  .stats { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-  .tick { min-width: 0; flex: 1; padding: 0.75rem; }
-  .tick b { font-size: 1.5rem; }
-}
+/* Hero entrance: words wait under their masks until the script lifts them */
+.motion .h1 .w > span { transform: translateY(105%); }
+.motion .hero [data-in] { opacity: 0; transform: translateY(14px); }
+.motion .hero-media img { transform: scale(1.12); }
+.motion.ready .h1 .w > span, .motion.ready .hero [data-in] { opacity: 1; transform: none; transition: transform 1s var(--ease-out), opacity 0.8s var(--ease); }
+.motion.ready .hero-media img { transform: scale(1); transition: transform 1.8s var(--ease-out); }
 
-/* Lenis smooth scroll */
+/* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Split-text headline (React Bits SplitText, ported) */
-.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.split-word > span { display: inline-block; will-change: transform; }
-
-/* Spotlight cards (React Bits SpotlightCard, ported) */
-.spot { position: relative; isolation: isolate; }
-.spot::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 60%);
-  opacity: 0; transition: opacity 300ms ease;
-}
-.spot:hover::before { opacity: 1; }
-
-a, button, [role="button"] { cursor: pointer; }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color !important; transition-duration: 150ms !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .bar, .sheet { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
-}
-@media (prefers-contrast: more) {
-  :root { --line: rgba(15, 26, 51, 0.45); --ink-2: #26304a; --ink-3: #39435c; }
-  .bar, .sheet { background: var(--bg); backdrop-filter: none; }
-}
+@media print { .nav, .menu, .lightbox, .toast { display: none; } .chapters { height: auto; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="globe" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M5.5 9.5h21M5.5 22.5h21"/></symbol>
-  <symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-  <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="nophone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></symbol>
-  <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
-  <symbol id="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-  <symbol id="flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
-  <symbol id="image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
-  <symbol id="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></symbol>
-  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></symbol>
+  <symbol id="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></symbol>
+  <symbol id="nophone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></symbol>
 </svg>
 
-<header class="bar">
-  <div class="wrap bar-inner">
-    <a class="brand" href="#home" data-nav="home"><svg><use href="#globe"/></svg>METMUNC</a>
-    <nav class="tabs" aria-label="Main">
-      <a class="tab" href="#home" data-nav="home">Home</a>
-      <a class="tab" href="#about" data-nav="about">About</a>
-      <a class="tab" href="#committees" data-nav="committees">Committees</a>
-      <a class="tab" href="#schedule" data-nav="schedule">Schedule</a>
-      <a class="tab" href="#delegates" data-nav="delegates">Delegates</a>
-      <a class="tab" href="#contact" data-nav="contact">Contact</a>
-    </nav>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
-      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h12M3 12h12"/></svg>
-    </button>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="METMUNC 55, back to top"><b>METMUNC</b><span data-conf-number>55</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#committees">Committees</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#delegates">Delegates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-light" href="#" data-program>Conference program <svg><use href="#out"/></svg></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
-<nav class="sheet" id="sheet" aria-label="Menu">
-  <a class="tab" href="#home" data-nav="home">Home</a>
-  <a class="tab" href="#about" data-nav="about">About</a>
-  <a class="tab" href="#committees" data-nav="committees">Committees</a>
-  <a class="tab" href="#schedule" data-nav="schedule">Schedule</a>
-  <a class="tab" href="#delegates" data-nav="delegates">Delegates</a>
-  <a class="tab" href="#contact" data-nav="contact">Contact</a>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <ul>
+    <li><a class="m" href="#about"><span>About</span></a></li>
+    <li><a class="m" href="#committees"><span>Committees</span></a></li>
+    <li><a class="m" href="#schedule"><span>Schedule</span></a></li>
+    <li><a class="m" href="#photos"><span>Photos</span></a></li>
+    <li><a class="m" href="#delegates"><span>Delegates</span></a></li>
+    <li><a class="m" href="#contact"><span>Contact</span></a></li>
+  </ul>
+  <div class="menu-foot">
+    <span data-conf-date>Saturday, December 20</span>
+    <span>pobmetmunc@gmail.com</span>
+  </div>
 </nav>
 
 <main id="main">
 
-<!-- ================= HOME ================= -->
-<div class="view" data-view="home">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Plainview–Old Bethpage JFK High School</span>
-        <h1>METMUNC <span data-conf-number>55</span></h1>
-        <p class="lede">One of Long Island's longest-running Model UN conferences. Eleven committees, one day of debate, and delegates from across the region.</p>
-        <div class="hero-meta">
-          <span class="pill"><svg><use href="#cal"/></svg><span data-conf-date>Saturday, December 20</span></span>
-          <span class="pill"><svg><use href="#clock"/></svg><span data-conf-time>8:30 AM – 5:00 PM</span></span>
-          <span class="pill"><svg><use href="#pin"/></svg>Plainview, NY</span>
-        </div>
-        <div class="cta">
-          <a class="btn btn-light" href="#committees">Explore committees <svg width="16" height="16"><use href="#arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#schedule">See the schedule</a>
-          <a class="btn btn-ghost" href="#" data-program>Conference program</a>
-        </div>
-        <div class="countdown" id="countdown" aria-label="Time until the conference">
-          <div class="tick"><b data-cd="d">--</b><span>Days</span></div>
-          <div class="tick"><b data-cd="h">--</b><span>Hours</span></div>
-          <div class="tick"><b data-cd="m">--</b><span>Minutes</span></div>
-        </div>
-      </div>
-      <div class="hero-photo" data-parallax><div class="photo"><img src="img/metmunc54-07.jpg" alt="Delegates in suits posing together at METMUNC 54" fetchpriority="high"></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap" style="display:grid; gap:2rem">
-      <div class="stats" data-reveal>
-        <div class="stat"><b data-count="55">55</b><span>Conferences</span></div>
-        <div class="stat"><b data-count="146">146</b><span>Club members</span></div>
-        <div class="stat"><b data-count="55">55</b><span>Years</span></div>
-      </div>
-      <div class="notice" data-reveal>
-        <svg><use href="#nophone"/></svg>
-        <div><b>This is a tech-free conference.</b><p>Laptops and phones stay put away during committee sessions. Bring printed research and position papers.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <div data-reveal class="sec-head sec-head-row">
-        <div style="display:grid; gap:0.6rem"><span class="eyebrow">Committees</span><h2>Eleven committees. One day.</h2></div>
-        <a class="btn btn-soft btn-sm" href="#committees">All committees <svg width="14" height="14"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="com-grid" id="home-committees"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div data-reveal class="sec-head"><span class="eyebrow">Past conferences</span><h2>Moments from METMUNC 54</h2></div>
-      <div class="gallery" data-reveal-stagger>
-        <div class="photo"><img src="img/metmunc54-14.jpg" alt="The auditorium full of delegates at the METMUNC 54 opening ceremony" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-03.jpg" alt="Delegates raising their placards to vote in committee" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-01.jpg" alt="Delegates smiling at lunch in the cafeteria" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-10.jpg" alt="A committee group photo in front of the board" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-13.jpg" alt="Delegates raising placards during a moderated caucus" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-06.jpg" alt="A delegate speaking at the podium in committee" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-09.jpg" alt="Delegates working on a draft resolution together" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-05.jpg" alt="Delegates at a cafeteria table during lunch" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-12.jpg" alt="A full committee posing for a group photo" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= ABOUT ================= -->
-<div class="view" data-view="about" hidden>
-  <div class="page-head"><div class="wrap"><span class="eyebrow">About us</span><h1>Plainview MetMUNC</h1></div></div>
-  <section>
-    <div class="wrap two">
-      <div class="prose">
-        <p>MetMUNC, the official Model United Nations club of Plainview–Old Bethpage JFK High School, strives to educate, inspire, and prepare the future generation of political thinkers and debaters. Our club is a friendly community that is passionate about learning, socializing, and compromising. Members have the opportunity to make friends, debate fiercely in conferences, and most importantly, have fun!</p>
-        <p>Through 55 years of conferences, thousands of club members, and hundreds of committees, MetMUNC has established itself as one of the highest quality and most professional conferences on Long Island. Our staff is constantly working to improve our conference, brainstorming new ideas to make each conference more unique than the last.</p>
-      </div>
+<!-- Hero -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-media"><img src="img/metmunc54-14.jpg" alt="The auditorium full of delegates at the METMUNC 54 opening ceremony" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="hero-school" data-in>Model United Nations at Plainview–Old Bethpage JFK High School</p>
+    <h1 class="h1" id="hero-h"><span class="w"><span>METMUNC</span></span> <span class="w"><span data-conf-number>55</span></span></h1>
+    <div class="hero-low">
       <div>
-        <div class="photo" style="border-radius:var(--radius); border:1px solid var(--line)"><img src="img/metmunc54-11.jpg" alt="A large group of METMUNC 54 delegates and staff posing in a classroom" loading="lazy"></div>
+        <p class="hero-lead" data-in>A one-day conference for high school delegates: eleven committees in two blocks, from the Security Council to the Hunger Games.</p>
+        <div class="hero-actions" data-in>
+          <a class="btn btn-light" href="#committees">See the committees <svg><use href="#arrow"/></svg></a>
+          <a class="btn btn-line" href="#" data-program>Conference program <svg><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div data-in>
+        <dl class="facts">
+          <div><dt>Date</dt><dd data-conf-date>Saturday, December 20</dd></div>
+          <div><dt>Time</dt><dd data-conf-time>8:30 AM to 5:00 PM</dd></div>
+          <div><dt>Place</dt><dd>Plainview, NY</dd></div>
+        </dl>
+        <p class="countdown" id="countdown" hidden></p>
       </div>
     </div>
-  </section>
-  <section class="alt">
-    <div class="wrap">
-      <div class="stats" data-reveal>
-        <div class="stat"><b data-count="55">55</b><span>Conferences</span></div>
-        <div class="stat"><b data-count="146">146</b><span>Club members</span></div>
-        <div class="stat"><b data-count="55">55</b><span>Years</span></div>
-      </div>
-    </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- ================= COMMITTEES ================= -->
-<div class="view" data-view="committees" hidden>
-  <div class="page-head"><div class="wrap">
-    <span class="eyebrow">Committees &amp; background guides</span>
-    <h1>Committees</h1>
-    <p class="lede">We have 11 committees this year. Tap a committee to see its topics and background guides. Questions for your chairs? Email <b>pobmetmunc@gmail.com</b> and we'll put you in touch.</p>
-  </div></div>
-  <section>
-    <div class="wrap" style="display:grid; gap:1.75rem">
-      <div class="seg" id="com-filter" role="group" aria-label="Filter committees">
-        <span class="seg-thumb"></span>
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="1" aria-pressed="false">Block 1</button>
-        <button type="button" data-filter="2" aria-pressed="false">Block 2</button>
+<!-- About -->
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <h2 class="vh" id="about-h">About METMUNC</h2>
+    <p class="statement" data-statement>MetMUNC is the Model UN club of Plainview–Old Bethpage JFK High School. Every December we host a conference that our members plan and run, and this one is our <em>55th</em>.</p>
+    <div class="about-grid">
+      <div class="frame about-photo"><img src="img/metmunc54-11.jpg" alt="A large group of METMUNC 54 delegates and staff posing in a classroom" loading="lazy"></div>
+      <div class="about-text">
+        <p>MetMUNC is the official Model United Nations club at Plainview–Old Bethpage JFK High School. Members research world problems, argue them out in committee and learn to compromise, and most of them make good friends along the way.</p>
+        <p>The club has run its conference for 55 years, with thousands of members and hundreds of committees in that time. We think it is one of the best-run conferences on Long Island, and every year the staff try something new so it isn't a repeat of the last one.</p>
+        <div class="rule-note">
+          <svg><use href="#nophone"/></svg>
+          <div><b>METMUNC is tech-free.</b><p>Laptops and phones stay away during committee sessions, so bring printed research and position papers.</p></div>
+        </div>
       </div>
-      <div class="com-grid" id="all-committees"></div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- ================= SCHEDULE ================= -->
-<div class="view" data-view="schedule" hidden>
-  <div class="page-head"><div class="wrap">
-    <span class="eyebrow">Conference schedule</span>
-    <h1 data-conf-date>Saturday, December 20</h1>
-    <p class="lede"><span data-conf-time>8:30 AM – 5:00 PM</span> at Plainview–Old Bethpage JFK High School. Committees run in two blocks with staggered lunches.</p>
-  </div></div>
-  <section>
-    <div class="wrap" style="display:grid; gap:1.75rem; max-width:52rem">
-      <div class="seg" id="block-switch" role="group" aria-label="Choose block">
-        <span class="seg-thumb"></span>
-        <button type="button" data-block="1" aria-pressed="true">Block 1</button>
-        <button type="button" data-block="2" aria-pressed="false">Block 2</button>
-      </div>
-      <p class="block-list" id="block-list"></p>
-      <ol class="timeline" id="timeline"></ol>
-      <div class="notice" data-reveal>
-        <svg><use href="#nophone"/></svg>
-        <div><b>This is a tech-free conference.</b><p>Plan to work from printed materials during every committee session.</p></div>
-      </div>
-      <figure class="sched-photo" data-reveal><div class="photo"><img src="img/metmunc54-04.jpg" alt="Delegates listening to a speaker at the front of a committee room" loading="lazy"></div><figcaption class="photo-cap">Committee session at METMUNC 54</figcaption></figure>
+<!-- Committees -->
+<section class="sec sec-grey" id="committees" aria-labelledby="com-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="com-h">Eleven committees, <em>two blocks</em></h2>
+      <p class="lead">Open a committee for its topics and background guides. Questions for your chairs go to <a class="link" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a> and we'll put you in touch.</p>
     </div>
-  </section>
-</div>
+    <div class="filter" id="filter" role="group" aria-label="Show committees by block">
+      <span class="filter-thumb" aria-hidden="true"></span>
+      <button type="button" data-filter="all" aria-pressed="true">All eleven</button>
+      <button type="button" data-filter="1" aria-pressed="false">Block 1</button>
+      <button type="button" data-filter="2" aria-pressed="false">Block 2</button>
+    </div>
+    <ul class="com-list" id="com-list"></ul>
+  </div>
+</section>
 
-<!-- ================= DELEGATES ================= -->
-<div class="view" data-view="delegates" hidden>
-  <div class="page-head"><div class="wrap">
-    <span class="eyebrow">For delegates &amp; advisors</span>
-    <h1>Delegate resources</h1>
-  </div></div>
-  <section>
-    <div class="wrap cards" data-reveal-stagger>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#flag"/></svg></span>
+<!-- The day: photo chapters -->
+<section class="day" id="day" aria-labelledby="day-h">
+  <div class="wrap day-intro">
+    <div class="sec-top" style="margin-bottom:0">
+      <h2 class="h2" id="day-h">How the <em>day runs</em></h2>
+      <p class="lead">What a day at METMUNC looks like, in photos from last year's conference.</p>
+    </div>
+  </div>
+  <div class="chapters" id="chapters" style="--n: 4">
+    <div class="chapters-stage">
+      <div class="ch-photos">
+        <div class="ch-photo"><img src="img/metmunc54-07.jpg" alt="Delegates in suits posing together before committee" loading="lazy"></div>
+        <div class="ch-photo"><img src="img/metmunc54-03.jpg" alt="Delegates raising their placards to vote in committee" loading="lazy"></div>
+        <div class="ch-photo"><img src="img/metmunc54-01.jpg" alt="Delegates smiling at lunch in the cafeteria" loading="lazy"></div>
+        <div class="ch-photo"><img src="img/metmunc54-06.jpg" alt="A delegate speaking at the podium in committee" loading="lazy"></div>
+      </div>
+      <div class="ch-panel">
+        <div class="wrap">
+          <div class="ch-texts">
+            <div class="ch-text" style="--img:url(img/metmunc54-07.jpg)"><p class="when">8:30 AM</p><h3>Registration and opening</h3><p>Delegations check in, then everyone meets in the auditorium for the opening ceremony.</p></div>
+            <div class="ch-text" style="--img:url(img/metmunc54-03.jpg)"><p class="when">9:30 AM</p><h3>Committee session one</h3><p>Delegates give their opening speeches, caucus, and start on working papers.</p></div>
+            <div class="ch-text" style="--img:url(img/metmunc54-01.jpg)"><p class="when">Midday</p><h3>Lunch</h3><p>Lunch is staggered: Block 1 eats at 11:45, Block 2 at 12:30.</p></div>
+            <div class="ch-text" style="--img:url(img/metmunc54-06.jpg)"><p class="when">Afternoon</p><h3>Session two and closing</h3><p>Resolutions go to a vote. The day ends with the closing ceremony at 4:30.</p></div>
+          </div>
+          <div class="ch-count" aria-hidden="true"><span id="ch-no">01</span><span class="ch-bar"><i id="ch-bar"></i></span><span>04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="sec" id="schedule" aria-labelledby="sched-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <h2 class="h2" id="sched-h">Schedule</h2>
+        <p class="sched-meta"><span data-conf-date>Saturday, December 20</span><span data-conf-time>8:30 AM to 5:00 PM</span><span>Plainview–Old Bethpage JFK High School</span></p>
+      </div>
+      <p class="lead">Both blocks open and close together. Their sessions and lunches are staggered, so check which block your committee is in.</p>
+    </div>
+    <div class="blocks" id="blocks"></div>
+  </div>
+</section>
+
+<!-- Photos -->
+<section class="sec sec-grey" id="photos" aria-labelledby="photos-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="photos-h">METMUNC 54 <em>in photos</em></h2>
+      <p class="lead">Last December's conference, from the opening ceremony to the committee rooms.</p>
+    </div>
+    <div class="photos" id="photo-grid">
+      <button class="ph frame" type="button"><img src="img/metmunc54-10.jpg" alt="A committee group photo in front of the board" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-13.jpg" alt="Delegates raising placards during a moderated caucus" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-09.jpg" alt="Delegates working on a draft resolution together" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-04.jpg" alt="Delegates listening to a speaker at the front of a committee room" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-12.jpg" alt="A full committee posing for a group photo" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-02.jpg" alt="Delegates holding up placards in a committee room" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-05.jpg" alt="Delegates at a cafeteria table during lunch" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-08.jpg" alt="Delegates presenting at the front of a committee room" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Delegates -->
+<section class="sec" id="delegates" aria-labelledby="del-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="del-h">For delegates <em>and advisors</em></h2>
+      <p class="lead">What to send us before the conference, and what to bring on the day.</p>
+    </div>
+    <div class="info">
+      <div class="info-item">
         <h3>Country assignments</h3>
-        <p class="muted">For school delegations: after assigning countries to your delegates, please email <b>pobmetmunc@gmail.com</b> with the names for each country assignment. Feel free to contact us if there are any issues!</p>
+        <p>For school delegations: after assigning countries to your delegates, please email <a class="link" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a> with the names for each country assignment. Feel free to contact us if there are any issues.</p>
       </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#doc"/></svg></span>
+      <div class="info-item">
         <h3>Background guides</h3>
-        <p class="muted">Every committee has a guide for each topic. Read them before you write your position paper.</p>
-        <a class="btn btn-soft btn-sm" href="#committees" style="justify-self:start">Go to committees</a>
+        <p>Every committee has a guide for each topic. Read them before you write your position paper.</p>
+        <a class="btn btn-quiet" href="#committees">Go to the committees <svg><use href="#arrow"/></svg></a>
       </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#cal"/></svg></span>
+      <div class="info-item">
         <h3>Conference program</h3>
-        <p class="muted">The program for the conference role play. For times, see the <a href="#schedule">schedule</a>.</p>
-        <a class="btn btn-navy btn-sm" href="#" data-program style="justify-self:start">Open the program <svg width="14" height="14"><use href="#arrow"/></svg></a>
+        <p>The program for the conference role play. For times, see the <a class="link" href="#schedule">schedule</a>.</p>
+        <a class="btn btn-ink" href="#" data-program>Open the program <svg><use href="#out"/></svg></a>
       </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#nophone"/></svg></span>
+      <div class="info-item">
         <h3>Tech-free conference</h3>
-        <p class="muted">No laptops or phones during committee sessions. Bring printed research and position papers.</p>
+        <p>No laptops or phones during committee sessions. Bring printed research and position papers.</p>
       </div>
     </div>
-  </section>
-</div>
-
-<!-- ================= CONTACT ================= -->
-<div class="view" data-view="contact" hidden>
-  <div class="page-head"><div class="wrap"><span class="eyebrow">Get in touch</span><h1>Contact us</h1></div></div>
-  <section>
-    <div class="wrap two" style="align-items:start">
-      <div class="contact-list">
-        <div class="contact-row"><div><span class="label">Email</span><span class="value">pobmetmunc@gmail.com</span></div><button class="btn btn-soft btn-sm copy" data-copy="pobmetmunc@gmail.com">Copy</button></div>
-        <div class="contact-row"><div><span class="label">PR email</span><span class="value">pobjfk.pr@gmail.com</span></div><button class="btn btn-soft btn-sm copy" data-copy="pobjfk.pr@gmail.com">Copy</button></div>
-        <div class="contact-row"><div><span class="label">Advisor email</span><span class="value">bdecker@pobschools.org</span></div><button class="btn btn-soft btn-sm copy" data-copy="bdecker@pobschools.org">Copy</button></div>
-        <div class="contact-row"><div><span class="label">Instagram</span><span class="value">@pobmetmunc</span></div><a class="btn btn-soft btn-sm copy" href="https://www.instagram.com/pobmetmunc/" target="_blank" rel="noopener">Open</a></div>
-      </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#pin"/></svg></span>
-        <h3>Plainview–Old Bethpage JFK High School</h3>
-        <p class="muted" style="user-select:all">50 Kennedy Dr, Plainview, NY 11803</p>
-        <a class="btn btn-navy btn-sm" style="justify-self:start" href="https://www.google.com/maps/search/?api=1&amp;query=50+Kennedy+Dr+Plainview+NY+11803" target="_blank" rel="noopener">Get directions <svg width="14" height="14"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-</div>
+  </div>
+</section>
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="#home"><svg><use href="#globe"/></svg>METMUNC</a>
-    <p>A student-run Model UN conference hosted by Plainview–Old Bethpage JFK High School. Faculty advisor: <span style="user-select:all">bdecker@pobschools.org</span></p>
-    <p class="credit">Website made by Arnav Thakur</p>
+<!-- Contact + footer -->
+<footer class="foot" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="contact-h">Contact</h2>
+      <p class="lead">Email us about registration, country assignments or your committee. You can also write to our faculty advisor.</p>
+    </div>
+    <ul class="contacts">
+      <li class="contact"><span class="k">Email</span><span class="v"><a class="link" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a></span><button class="btn" type="button" data-copy="pobmetmunc@gmail.com">Copy</button></li>
+      <li class="contact"><span class="k">PR email</span><span class="v"><a class="link" href="mailto:pobjfk.pr@gmail.com">pobjfk.pr@gmail.com</a></span><button class="btn" type="button" data-copy="pobjfk.pr@gmail.com">Copy</button></li>
+      <li class="contact"><span class="k">Faculty advisor</span><span class="v"><a class="link" href="mailto:bdecker@pobschools.org">bdecker@pobschools.org</a></span><button class="btn" type="button" data-copy="bdecker@pobschools.org">Copy</button></li>
+      <li class="contact"><span class="k">Instagram</span><span class="v">@pobmetmunc</span><a class="btn" href="https://www.instagram.com/pobmetmunc/" target="_blank" rel="noopener">Open <svg><use href="#out"/></svg></a></li>
+      <li class="contact"><span class="k">Address</span><span class="v">50 Kennedy Dr, Plainview, NY 11803</span><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=50+Kennedy+Dr+Plainview+NY+11803" target="_blank" rel="noopener">Directions <svg><use href="#out"/></svg></a></li>
+    </ul>
+    <p class="wordmark" aria-hidden="true"><span>METMUNC</span></p>
+    <div class="legal">
+      <span>A student-run Model UN conference hosted by Plainview–Old Bethpage JFK High School.</span>
+      <span>Website made by Arnav Thakur</span>
+    </div>
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lb-bg" data-close></div>
+  <img class="lb-img" id="lb-img" alt="">
+  <button class="btn lb-close" type="button" data-close>Close</button>
+  <div class="lb-nav"><button class="btn" type="button" id="lb-prev">Previous</button><button class="btn" type="button" id="lb-next">Next</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/gsap.min.js"></script>
@@ -623,274 +626,313 @@ a, button, [role="button"] { cursor: pointer; }
 const CONFERENCE = {
   number: "55",
   date: "Saturday, December 20",
-  time: "8:30 AM – 5:00 PM",
-  start: "2026-12-20T08:30:00-05:00",   // used for the countdown
+  time: "8:30 AM to 5 PM",
+  start: "2026-12-20T08:30:00-05:00",   // used for the "days to go" line
   programUrl: "https://pobmetmunc.github.io/site/conference%20program/program.html"
 };
 
 // topics: add each topic as { title: "...", guide: "link" } ("" = guide not posted yet)
 // a committee with no topics yet shows "Topics coming soon"
-// block: 1 or 2 (0 = not assigned yet; the block tags and filter appear once committees have blocks)
+// block: 1 or 2 (0 = not assigned yet)
 const COMMITTEES = [
-  { short: "UNEP", name: "UN Environment Programme", block: 2, topics: [] },
-  { short: "UNESCO", name: "UN Educational, Scientific and Cultural Organization", block: 2, topics: [] },
   { short: "Security Council", name: "UN Security Council", block: 1, topics: [] },
-  { short: "UN Women", name: "UN Entity for Gender Equality", block: 2, topics: [] },
   { short: "SCOTUS", name: "Supreme Court of the United States", block: 1, topics: [] },
-  { short: "Ad-Hoc", name: "Ad-Hoc Committee of the Secretary-General", block: 2, topics: [] },
-  { short: "Hunger Games", name: "Specialized Committee", block: 2, topics: [] },
-  { short: "SOCHUM", name: "Social, Humanitarian and Cultural Committee", block: 2, topics: [] },
-  { short: "UNICEF", name: "UN Children's Fund", block: 1, topics: [] },
+  { short: "Interpol", name: "International Criminal Police Organization", block: 1, topics: [] },
   { short: "Historical", name: "Historical Committee: The Russian Revolution", block: 1, topics: [] },
-  { short: "Interpol", name: "International Criminal Police Organization", block: 1, topics: [] }
+  { short: "UNICEF", name: "UN Children's Fund", block: 1, topics: [] },
+  { short: "Hunger Games", name: "Specialized Committee", block: 2, topics: [] },
+  { short: "Ad-Hoc", name: "Ad-Hoc Committee of the Secretary-General", block: 2, topics: [] },
+  { short: "SOCHUM", name: "Social, Humanitarian and Cultural Committee", block: 2, topics: [] },
+  { short: "UN Women", name: "UN Entity for Gender Equality", block: 2, topics: [] },
+  { short: "UNEP", name: "UN Environment Programme", block: 2, topics: [] },
+  { short: "UNESCO", name: "UN Educational, Scientific and Cultural Organization", block: 2, topics: [] }
 ];
 
 const SCHEDULE = {
   1: [
-    ["8:30 – 9:00 AM", "Registration"],
-    ["9:00 – 9:30 AM", "Opening Ceremony"],
-    ["9:30 – 11:45 AM", "Committee Session 1", true],
-    ["11:45 AM – 12:30 PM", "Lunch"],
-    ["12:30 – 4:30 PM", "Committee Session 2", true],
-    ["4:30 – 5:00 PM", "Closing Ceremony"] ],
+    ["8:30 to 9:00 AM", "Registration"],
+    ["9:00 to 9:30 AM", "Opening Ceremony"],
+    ["9:30 to 11:45 AM", "Committee Session 1", true],
+    ["11:45 AM to 12:30 PM", "Lunch"],
+    ["12:30 to 4:30 PM", "Committee Session 2", true],
+    ["4:30 to 5:00 PM", "Closing Ceremony"] ],
   2: [
-    ["8:30 – 9:00 AM", "Registration"],
-    ["9:00 – 9:30 AM", "Opening Ceremony"],
-    ["9:30 AM – 12:30 PM", "Committee Session 1", true],
-    ["12:30 – 1:15 PM", "Lunch"],
-    ["1:15 – 4:30 PM", "Committee Session 2", true],
-    ["4:30 – 5:00 PM", "Closing Ceremony"] ]
+    ["8:30 to 9:00 AM", "Registration"],
+    ["9:00 to 9:30 AM", "Opening Ceremony"],
+    ["9:30 AM to 12:30 PM", "Committee Session 1", true],
+    ["12:30 to 1:15 PM", "Lunch"],
+    ["1:15 to 4:30 PM", "Committee Session 2", true],
+    ["4:30 to 5:00 PM", "Closing Ceremony"] ]
 };
 /* ============================================================ */
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const root = document.documentElement;
+const MOTION = root.classList.contains("motion");
+const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+const SMOOTH = MOTION && hasGsap;
 
-// Fill conference details
+/* ---------- Conference details ---------- */
 $$("[data-conf-number]").forEach(el => el.textContent = CONFERENCE.number);
 $$("[data-conf-date]").forEach(el => el.textContent = CONFERENCE.date);
 $$("[data-conf-time]").forEach(el => el.textContent = CONFERENCE.time);
-document.title = "METMUNC " + CONFERENCE.number;
 $$("[data-program]").forEach(a => {
   if (CONFERENCE.programUrl) { a.href = CONFERENCE.programUrl; a.target = "_blank"; a.rel = "noopener"; }
   else a.addEventListener("click", e => { e.preventDefault(); toast("The program will be posted closer to the conference"); });
 });
+(function countdown() {
+  const el = $("#countdown");
+  const start = new Date(CONFERENCE.start), now = new Date();
+  if (isNaN(start)) return;
+  const days = Math.ceil((new Date(start.toDateString()) - new Date(now.toDateString())) / 864e5);
+  if (days < 0) return;
+  el.textContent = days === 0 ? "Today. Registration opens at 8:30 AM." : days === 1 ? "Tomorrow" : days + " days to go";
+  el.hidden = false;
+})();
 
-// Countdown
-function tickCountdown() {
-  const diff = new Date(CONFERENCE.start) - new Date();
-  const box = $("#countdown");
-  if (isNaN(diff)) { box.hidden = true; return; }
-  const t = Math.max(0, diff);
-  const d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60;
-  $('[data-cd="d"]').textContent = d;
-  $('[data-cd="h"]').textContent = String(h).padStart(2, "0");
-  $('[data-cd="m"]').textContent = String(m).padStart(2, "0");
-}
-tickCountdown(); setInterval(tickCountdown, 30000);
-
-// Committee cards
-function committeeCard(c, i) {
-  const topics = c.topics.map(t => `
-    <li class="topic"><span>${esc(t.title)}</span>${t.guide
-      ? `<a class="btn btn-navy btn-sm" href="${esc(t.guide)}" target="_blank" rel="noopener">Guide</a>`
-      : `<span class="tag">Guide soon</span>`}</li>`).join("");
+/* ---------- Committees ---------- */
+const pad = n => String(n).padStart(2, "0");
+$("#com-list").innerHTML = COMMITTEES.map((c, i) => {
   const n = c.topics.length;
-  const list = n ? topics : `<li class="topic"><span>Topics will be announced soon.</span></li>`;
-  return `<article class="com spot" data-block="${c.block}">
-    <button class="com-btn" aria-expanded="false" aria-controls="com-${i}">
-      <span class="com-top">${c.block ? `<span class="tag ${c.block === 2 ? "b2" : ""}">Block ${c.block}</span>` : `<span class="tag">Block TBA</span>`}<span class="chev"><svg><use href="#chev"/></svg></span></span>
+  const topics = n ? c.topics.map(t => `<li class="topic"><span>${esc(t.title)}</span>${t.guide
+      ? `<a class="btn btn-ink" style="min-height:2.4rem;font-size:0.85rem" href="${esc(t.guide)}" target="_blank" rel="noopener">Background guide <svg><use href="#out"/></svg></a>`
+      : `<span class="label">Guide coming soon</span>`}</li>`).join("")
+    : `<li class="topic"><span>Topics coming soon. Background guides will be posted here.</span></li>`;
+  return `<li class="com" data-block="${c.block}">
+    <button class="com-row" type="button" aria-expanded="false" aria-controls="com-${i}">
+      <span class="com-no">${pad(i + 1)}</span>
       <span class="com-name">${esc(c.short)}</span>
       <span class="com-full">${esc(c.name)}</span>
-      <span class="com-count">${n ? n + " " + (n === 1 ? "topic" : "topics") : "Topics coming soon"}</span>
+      <span class="com-block">${c.block ? "Block " + c.block : "Block TBA"}</span>
+      <span class="com-plus" aria-hidden="true"><svg><use href="#plus"/></svg></span>
     </button>
-    <div class="com-body" id="com-${i}"><div><ul class="topics">${list}</ul></div></div>
-  </article>`;
-}
-$("#all-committees").innerHTML = COMMITTEES.map(committeeCard).join("");
-$("#home-committees").innerHTML = COMMITTEES.filter(c => ["Hunger Games", "Security Council", "SCOTUS", "SOCHUM", "Historical", "Interpol"].includes(c.short))
-  .map((c, i) => committeeCard(c, "h" + i)).join("");
-document.addEventListener("click", e => {
-  const b = e.target.closest(".com-btn");
-  if (!b) return;
-  const card = b.closest(".com");
-  const open = card.classList.toggle("open");
+    <div class="com-body" id="com-${i}"><div><ul class="topics">${topics}</ul></div></div>
+  </li>`;
+}).join("");
+$("#com-list").addEventListener("click", e => {
+  const b = e.target.closest(".com-row"); if (!b) return;
+  const open = b.parentElement.classList.toggle("open");
   b.setAttribute("aria-expanded", open);
+  setTimeout(refresh, 600);
 });
 
-// Segmented controls with a sliding thumb
-function segmented(root, onPick) {
-  const thumb = $(".seg-thumb", root);
-  const buttons = $$("button", root);
-  const place = btn => {
-    thumb.style.width = btn.offsetWidth + "px";
-    thumb.style.transform = `translateX(${btn.offsetLeft - buttons[0].offsetLeft}px)`;
-  };
-  buttons.forEach(btn => btn.addEventListener("click", () => {
-    buttons.forEach(x => x.setAttribute("aria-pressed", x === btn));
-    place(btn); onPick(btn);
-  }));
-  const sync = () => place(buttons.find(b => b.getAttribute("aria-pressed") === "true"));
-  window.addEventListener("resize", sync);
-  return sync;
+// Filter: the thumb slides, the rows that stay glide to their new places (FLIP)
+const filter = $("#filter"), thumb = $(".filter-thumb", filter), fbtns = $$("button", filter);
+function placeThumb() {
+  const b = fbtns.find(x => x.getAttribute("aria-pressed") === "true");
+  thumb.style.width = b.offsetWidth + "px";
+  thumb.style.transform = `translateX(${b.offsetLeft}px)`;
 }
-const syncFilter = segmented($("#com-filter"), btn => {
-  const f = btn.dataset.filter;
-  $$("#all-committees .com").forEach(card => card.hidden = f !== "all" && card.dataset.block !== f);
+fbtns.forEach(btn => btn.addEventListener("click", () => {
+  fbtns.forEach(x => x.setAttribute("aria-pressed", x === btn));
+  placeThumb();
+  const f = btn.dataset.filter, rows = $$("#com-list .com");
+  const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
+  rows.forEach(r => r.hidden = f !== "all" && r.dataset.block !== f);
+  if (SMOOTH) rows.filter(r => !r.hidden).forEach((r, i) => {
+    const was = before.get(r);
+    if (was === undefined) gsap.fromTo(r, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.03, ease: "expo.out", clearProps: "transform,opacity" });
+    else { const dy = was - r.getBoundingClientRect().top; if (dy) gsap.fromTo(r, { y: dy }, { y: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" }); }
+  });
+  refresh();
+}));
+placeThumb();
+window.addEventListener("resize", placeThumb);
+if (document.fonts) document.fonts.ready.then(placeThumb);
+
+/* ---------- Schedule ---------- */
+$("#blocks").innerHTML = [1, 2].map(n => {
+  const names = COMMITTEES.filter(c => c.block === n).map(c => esc(c.short)).join(", ") || "Committees announced soon";
+  return `<div class="block">
+    <div class="block-head"><h3>Block ${n}</h3><p>${names}</p></div>
+    <ol class="slots">${SCHEDULE[n].map(([t, what, s]) => `<li class="slot${s ? " session" : ""}" data-what="${esc(what)}"><time>${esc(t)}</time><b>${esc(what)}</b></li>`).join("")}</ol>
+  </div>`;
+}).join("");
+// Pointing at an event lights the same event in the other block, so the stagger reads at a glance
+$("#blocks").addEventListener("pointerover", e => {
+  const s = e.target.closest(".slot");
+  $$(".slot.lit").forEach(x => x.classList.remove("lit"));
+  if (s) $$(`.slot[data-what="${CSS.escape(s.dataset.what)}"]`).forEach(x => x.classList.add("lit"));
 });
-function renderBlock(n) {
-  $("#timeline").innerHTML = SCHEDULE[n].map(([time, what, session]) =>
-    `<li class="slot${session ? " session" : ""}"><time>${esc(time)}</time><b>${esc(what)}</b></li>`).join("");
-  const inBlock = COMMITTEES.filter(c => c.block === +n).map(c => esc(c.short));
-  $("#block-list").innerHTML = "<b>Block " + n + ":</b> " + (inBlock.length ? inBlock.join(", ") : "committees for this block will be announced soon");
+$("#blocks").addEventListener("pointerleave", () => $$(".slot.lit").forEach(x => x.classList.remove("lit")));
+
+/* ---------- Menu ---------- */
+const burger = $("#burger");
+function setMenu(open) {
+  root.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (lenis) open ? lenis.stop() : lenis.start();
 }
-renderBlock(1);
-if (!COMMITTEES.some(c => c.block)) $("#com-filter").hidden = true;
-const syncBlock = segmented($("#block-switch"), btn => renderBlock(btn.dataset.block));
+burger.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); closeLightbox(); } });
 
-// Views (hash routing)
-const VIEWS = $$("[data-view]").map(v => v.dataset.view);
-function show() {
-  const name = location.hash.slice(1);
-  const view = VIEWS.includes(name) ? name : "home";
-  $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== view);
-  $$("[data-nav]").forEach(a => a.dataset.nav === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  closeMenu();
-  if (VIEWS.includes(name) || !name) { if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo({ top: 0 }); }
-  requestAnimationFrame(() => { syncFilter(); syncBlock(); });
-}
-window.addEventListener("hashchange", show);
-
-// Mobile menu
-const sheet = $("#sheet"), toggle = $("#menu-toggle");
-function closeMenu() { sheet.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
-toggle.addEventListener("click", e => {
-  e.stopPropagation();
-  const open = sheet.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open);
-});
-document.addEventListener("click", e => { if (!sheet.contains(e.target)) closeMenu(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
-
-// Copy buttons
+/* ---------- Copy + toast ---------- */
 let toastTimer;
 function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
 }
 $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
   const text = b.dataset.copy;
+  const done = () => { toast("Copied " + text); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); };
   const fallback = () => {
-    const v = b.parentElement.querySelector(".value");
-    const r = document.createRange(); r.selectNodeContents(v);
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    toast("Selected. Press Ctrl+C to copy");
+    const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector(".v"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy");
   };
-  try { navigator.clipboard.writeText(text).then(() => toast("Copied " + text), fallback); } catch { fallback(); }
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
 }));
 
-/* ---------- Motion: GSAP + ScrollTrigger + Lenis ---------- */
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+/* ---------- Lightbox: the photo grows out of its tile ---------- */
+const lb = $("#lightbox"), lbImg = $("#lb-img"), tiles = $$("#photo-grid .ph");
+let lbIndex = -1, lastFocus = null;
+function flipFrom(tile) {
+  if (!SMOOTH) return;
+  const a = tile.getBoundingClientRect(), b = lbImg.getBoundingClientRect();
+  gsap.fromTo(lbImg, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height },
+    { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.75, ease: "expo.out" });
+}
+function openLightbox(i) {
+  const img = tiles[i].querySelector("img");
+  lbIndex = i; lastFocus = document.activeElement;
+  lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+  lb.classList.add("on"); if (lenis) lenis.stop();
+  const go = () => { flipFrom(tiles[i]); $(".lb-close").focus({ preventScroll: true }); };
+  lbImg.complete ? go() : lbImg.addEventListener("load", go, { once: true });
+}
+function closeLightbox() {
+  if (!lb.classList.contains("on")) return;
+  const tile = tiles[lbIndex];
+  const finish = () => { lb.classList.remove("on"); if (lenis) lenis.start(); gsap && gsap.set(lbImg, { clearProps: "all" }); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+  if (SMOOTH && tile) {
+    const a = tile.getBoundingClientRect(), b = lbImg.getBoundingClientRect();
+    $(".lb-bg").style.opacity = 0;
+    gsap.to(lbImg, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, duration: 0.55, ease: "expo.inOut",
+      onComplete: () => { $(".lb-bg").style.opacity = ""; finish(); } });
+  } else finish();
+}
+function stepLightbox(d) {
+  lbIndex = (lbIndex + d + tiles.length) % tiles.length;
+  const img = tiles[lbIndex].querySelector("img");
+  if (SMOOTH) gsap.fromTo(lbImg, { opacity: 0.2, x: d * 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" });
+  lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+}
+tiles.forEach((t, i) => { t.setAttribute("aria-label", "Open photo: " + t.querySelector("img").alt); t.addEventListener("click", () => openLightbox(i)); });
+$$("[data-close]", lb).forEach(el => el.addEventListener("click", closeLightbox));
+$("#lb-prev").addEventListener("click", () => stepLightbox(-1));
+$("#lb-next").addEventListener("click", () => stepLightbox(1));
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "ArrowRight") stepLightbox(1);
+  if (e.key === "ArrowLeft") stepLightbox(-1);
+});
+
+/* ---------- Nav: clear over the hero, solid after it, tucks away while you read ---------- */
+const nav = $("#nav"), hero = $(".hero");
+let lastY = 0;
+function onScroll(y) {
+  const past = y > hero.offsetHeight - nav.offsetHeight;
+  nav.classList.toggle("solid", past);
+  nav.classList.toggle("away", MOTION && past && y > lastY + 2 && y > hero.offsetHeight + 200);
+  if (y < lastY - 2) nav.classList.remove("away");
+  lastY = y;
+}
+// Current section in the nav
+const navLinks = $$(".nav-links a");
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  navLinks.forEach(a => a.getAttribute("href") === "#" + en.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}), { rootMargin: "-45% 0px -50% 0px" });
+["about", "committees", "schedule", "delegates", "contact"].forEach(id => io.observe(document.getElementById(id)));
+
+/* ---------- Smooth scroll + motion ---------- */
 let lenis = null;
-if (hasGsap && !reduceMotion) {
+function refresh() { if (SMOOTH) ScrollTrigger.refresh(); }
+
+if (SMOOTH) {
   gsap.registerPlugin(ScrollTrigger);
   if (typeof Lenis !== "undefined") {
-    lenis = new Lenis({ lerp: 0.12 });
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on("scroll", e => { ScrollTrigger.update(); onScroll(e.scroll); });
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-  }
-}
+  } else window.addEventListener("scroll", () => onScroll(scrollY), { passive: true });
 
-// SplitText: wrap each word so it can rise into place
-function splitWords(el) {
-  if (!el.dataset.split) {
-    el.dataset.split = "1";
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.append(part); return; }
-            const w = document.createElement("span"); w.className = "split-word";
-            const i = document.createElement("span"); i.textContent = part;
-            w.append(i); frag.append(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(el);
-  }
-  return [...el.querySelectorAll(".split-word > span")];
-}
+  // Hero entrance: the photo settles, the name rises, then the rest
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$(".h1 .w > span").forEach((s, i) => s.style.transitionDelay = (0.15 + i * 0.09) + "s");
+    $$(".hero [data-in]").forEach((s, i) => s.style.transitionDelay = (0.45 + i * 0.07) + "s");
+    root.classList.add("ready");
+  }));
 
-// CountUp: run the stats up from 0 when they scroll into view
-function countUp(el) {
-  const end = +el.dataset.count, o = { v: 0 };
-  gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v) });
-}
+  // Leaving the hero: the photo eases in closer and darkens
+  gsap.to(".hero-media img", { scale: 1.08, yPercent: 6, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".hero-shade", { opacity: 0.55, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
 
-function animateView(view) {
-  if (!hasGsap || reduceMotion) return;
-  ScrollTrigger.getAll().forEach(t => t.kill());
-  const root = document.querySelector(`[data-view="${view}"]`);
-  const fold = innerHeight * 0.9;
-  const below = el => el.getBoundingClientRect().top > fold;   // first-screen content stays visible at rest
+  // About: the statement lights up word by word
+  const st = $("[data-statement]");
+  (function split(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) return f.append(p);
+          const s = document.createElement("span"); s.className = "sw"; s.textContent = p; f.append(s);
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) split(n);
+    });
+  })(st);
+  const words = $$(".sw", st);
+  ScrollTrigger.create({ trigger: st, start: "top 80%", end: "bottom 45%", scrub: true,
+    onUpdate: s => { const k = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle("on", i < k)); } });
 
-  const h1 = root.querySelector("h1");
-  if (h1) gsap.fromTo(splitWords(h1), { yPercent: 105 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.07, overwrite: true });
-
-  root.querySelectorAll("[data-reveal]").forEach(el => {
-    if (!below(el)) return;
-    gsap.fromTo(el, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+  // The day: each photograph is uncovered from its foot over the last; the panel follows
+  const photos = $$(".ch-photo"), texts = $$(".ch-text"), n = photos.length;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#chapters", start: "top top", end: "bottom bottom", scrub: 0.6 } });
+  photos.forEach((p, i) => {
+    if (i === 0) { tl.fromTo(p.querySelector("img"), { scale: 1.1 }, { scale: 1, ease: "none", duration: 1 }, 0); return; }
+    const at = i;
+    tl.fromTo(p, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.7 }, at - 0.35)
+      .fromTo(p.querySelector("img"), { scale: 1.18 }, { scale: 1, ease: "none", duration: 1 }, at - 0.35)
+      .to(photos[i - 1].querySelector("img"), { scale: 0.94, ease: "power1.in", duration: 0.7 }, at - 0.35)
+      .to(texts[i - 1], { opacity: 0, y: -24, ease: "power2.in", duration: 0.3 }, at - 0.35)
+      .fromTo(texts[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.35 }, at - 0.05);
   });
-  root.querySelectorAll("[data-reveal-stagger], .com-grid").forEach(group => {
-    const items = [...group.children].filter(below);
-    if (!items.length) return;
-    gsap.fromTo(items, { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out", stagger: 0.06,
-      scrollTrigger: { trigger: group, start: "top 85%", once: true } });
+  tl.to({}, { duration: 0.4 });
+  ScrollTrigger.create({ trigger: "#chapters", start: "top top", end: "bottom bottom",
+    onUpdate: s => {
+      const k = Math.min(n - 1, Math.floor(s.progress * n * 0.999 + 0.0001));
+      $("#ch-no").textContent = pad(k + 1);
+      gsap.set("#ch-bar", { scaleX: (k + 1) / n });
+    } });
+
+  // Footer: the wordmark rises into place as the page ends
+  gsap.fromTo(".wordmark span", { yPercent: 40 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".wordmark", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+  // Anchor links glide instead of jumping
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute("href"); if (id === "#") return;
+    const target = id === "#top" ? 0 : document.querySelector(id); if (target === null) return;
+    e.preventDefault();
+    const wasOpen = root.classList.contains("menu-open");
+    setMenu(false);
+    if (lenis) lenis.scrollTo(target, { offset: 0, duration: wasOpen ? 1.4 : 1.25 });
+    history.pushState(null, "", id === "#top" ? location.pathname : id);
   });
-  root.querySelectorAll("[data-count]").forEach(el => {
-    ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () => countUp(el) });
-  });
-  root.querySelectorAll("[data-parallax]").forEach(el => {
-    gsap.fromTo(el, { y: 0 }, { y: -40, ease: "none", scrollTrigger: { trigger: el, start: "top 60%", end: "bottom top", scrub: true } });
-  });
-  ScrollTrigger.refresh();
+
+  window.addEventListener("load", refresh);
+  if (document.fonts) document.fonts.ready.then(refresh);
+  if (location.hash && document.querySelector(location.hash)) setTimeout(() => lenis && lenis.scrollTo(location.hash, { immediate: true }), 50);
+} else {
+  window.addEventListener("scroll", () => onScroll(scrollY), { passive: true });
+  document.addEventListener("click", e => { if (e.target.closest(".menu a")) setMenu(false); });
 }
-
-// Spotlight: the card glow follows the pointer
-document.addEventListener("pointermove", e => {
-  const c = e.target.closest && e.target.closest(".spot");
-  if (!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  c.style.setProperty("--my", (e.clientY - r.top) + "px");
-});
-
-// Committee filter: cards settle in when the filter changes
-$$("#com-filter button").forEach(b => b.addEventListener("click", () => {
-  if (!hasGsap || reduceMotion) return;
-  const shown = $$("#all-committees .com").filter(c => !c.hidden);
-  gsap.fromTo(shown, { y: 12, autoAlpha: 0.4 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out", stagger: 0.03, overwrite: true });
-  ScrollTrigger.refresh();
-}));
-// Opening a committee card changes the page height
-document.addEventListener("transitionend", e => {
-  if (hasGsap && e.target.classList && e.target.classList.contains("com-body")) ScrollTrigger.refresh();
-});
-
-function currentView() { const n = location.hash.slice(1); return VIEWS.includes(n) ? n : "home"; }
-window.addEventListener("hashchange", () => animateView(currentView()));
-
-show();
-animateView(currentView());
+onScroll(scrollY);
 </script>
 </body>
 </html>
