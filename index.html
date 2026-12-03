@@ -3,618 +3,560 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>METMUNC 55</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="METMUNC, the Model United Nations conference of Plainview–Old Bethpage JFK High School.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<title>METMUNC 55 · Model UN in Plainview, NY</title>
+<meta name="description" content="METMUNC 55, the Model UN conference of Plainview–Old Bethpage JFK High School. Saturday, December 20, 8:30 AM to 5:00 PM in Plainview, NY. Eleven committees in two blocks.">
+<meta name="theme-color" content="#f5f4f0">
+<meta property="og:title" content="METMUNC 55 · Model UN in Plainview, NY">
+<meta property="og:description" content="Saturday, December 20, 8:30 AM to 5:00 PM at Plainview–Old Bethpage JFK High School. Eleven committees in two blocks.">
+<meta property="og:image" content="https://pobjfkmun.club/img/metmunc54-14.jpg">
+<meta property="og:url" content="https://pobjfkmun.club/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313254d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='white' text-anchor='middle'%3E55%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/metmunc54-14.jpg" as="image" fetchpriority="high">
+<script>
+  // motion classes go on before first paint, so nothing jumps; a 2.5 s fallback shows everything if a script fails
+  document.documentElement.classList.add('js', 'mo-js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('enter');
+  setTimeout(function () { document.documentElement.classList.add('mo-safe'); }, 2500);
+</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
 <style>
-/* Layout: glass top bar over a white page; navy hero band; grey section grounds; one view per nav tab. */
+/*
+  METMUNC 55, v2.
+  Look: a paper-white ground, navy ink, flat grey bands, one navy band at the foot. Instrument Serif for
+  headings, Instrument Sans for everything else. Square photographs, hairline rules, no glass or gradients.
+  Motion: the hero enters once on load; Lenis smooths the scroll; two scroll moments (the statement in
+  About, the photo chapters in "How the day goes"); everything else answers the pointer and nothing more.
+  All motion rests under prefers-reduced-motion.
+*/
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/instrument-sans.woff2) format("woff2"); }
+
 :root {
-  --bg: #ffffff;
-  --bg-2: #f1f3f6;          /* grey ground */
-  --bg-3: #e4e8ee;          /* deeper grey */
-  --surface: #ffffff;
-  --ink: #0f1a33;
-  --ink-2: #4c5770;
-  --ink-3: #7b8498;
-  --line: rgba(15, 26, 51, 0.10);
+  --bg: #f5f4f0;          /* paper */
+  --surface: #eae9e4;     /* grey band */
+  --surface-2: #dfded8;
+  --ink: #101c36;         /* navy-black */
+  --muted: #545d70;
+  --line: rgba(16, 28, 54, 0.16);
   --navy: #13254d;
   --navy-2: #1d3466;
-  --navy-ink: #ffffff;
-  --navy-soft: rgba(255, 255, 255, 0.72);
-  --chip: #e6ebf3;
-  --chip-ink: #1d3466;
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-line: rgba(15, 26, 51, 0.08);
-  --focus: #3d6fd8;
-  --spot: rgba(29, 52, 102, 0.08);
-  --shadow: 0 1px 2px rgba(15, 26, 51, 0.06), 0 8px 24px rgba(15, 26, 51, 0.06);
+  --accent: #1d3466;
+  --on-navy: #ffffff;
+  --on-navy-muted: rgba(255, 255, 255, 0.72);
+  --focus: #2f5fc4;
 
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif;
-  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-text: "Instrument Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);   /* close to a critically damped spring */
-  --radius: 1.25rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1222; --bg-2: #111a2e; --bg-3: #1a2540; --surface: #131d33;
-    --ink: #eef1f7; --ink-2: #a9b2c6; --ink-3: #7c869c; --line: rgba(255, 255, 255, 0.10);
-    --navy: #13254d; --navy-2: #1d3466; --navy-ink: #ffffff; --navy-soft: rgba(255, 255, 255, 0.72);
-    --chip: #1f2c4a; --chip-ink: #c9d6f2;
-    --glass: rgba(11, 18, 34, 0.68); --glass-line: rgba(255, 255, 255, 0.08);
-    --spot: rgba(143, 176, 255, 0.10); --focus: #8fb0ff; --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1222; --bg-2: #111a2e; --bg-3: #1a2540; --surface: #131d33;
-  --ink: #eef1f7; --ink-2: #a9b2c6; --ink-3: #7c869c; --line: rgba(255, 255, 255, 0.10);
-  --navy: #13254d; --navy-2: #1d3466; --navy-ink: #ffffff; --navy-soft: rgba(255, 255, 255, 0.72);
-  --chip: #1f2c4a; --chip-ink: #c9d6f2;
-  --glass: rgba(11, 18, 34, 0.68); --glass-line: rgba(255, 255, 255, 0.08);
-  --spot: rgba(143, 176, 255, 0.10); --focus: #8fb0ff; --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  color-scheme: dark;
+  /* type scale (1440 / 390) */
+  --t-h1: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem);
+  --t-h2: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  --t-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --t-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  --t-small: 0.875rem;
+
+  /* spacing, named the way the moments expect */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --r-md: 2px; --r-lg: 2px;
+
+  --gut: clamp(20px, 5.5vw, 80px);
+  --nav: 68px;
+  --padt: clamp(96px, 7vw + 40px, 136px);
+  --padb: clamp(64px, 6vw, 112px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
 }
 
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav); }
 body {
-  margin: 0;
-  font: 400 1rem/1.55 var(--font-text);
-  color: var(--ink);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 0.5rem; }
-
-.wrap {
-  max-width: 70rem; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
-
-/* ---------- Type ---------- */
-.display, h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1.0; letter-spacing: -0.035em; font-weight: 700; }
-h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.028em; font-weight: 700; }
-h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
 p { margin: 0; }
-.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-.lede { font-size: 1.15rem; line-height: 1.55; color: var(--ink-2); max-width: 38rem; letter-spacing: -0.005em; }
-.muted { color: var(--ink-2); }
-.prose { display: grid; gap: 1rem; max-width: 40rem; color: var(--ink-2); font-size: 1.05rem; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); text-wrap: balance; }
+h1 { font-size: var(--t-h1); line-height: 0.98; letter-spacing: -0.02em; }
+h2 { font-size: var(--t-h2); line-height: 1.02; }
+h3 { font-size: var(--t-h3); line-height: 1.1; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--navy); color: #fff; }
 
-/* ---------- Glass nav ---------- */
-.bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: var(--glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid var(--glass-line);
-}
-.bar-inner { display: flex; align-items: center; gap: 1rem; height: 3.5rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; text-decoration: none; font-size: 1rem; }
-.brand svg { width: 1.6rem; height: 1.6rem; color: var(--navy-2); }
-:root[data-theme="dark"] .brand svg { color: var(--chip-ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand svg { color: var(--chip-ink); } }
-.tabs { display: flex; gap: 0.25rem; margin-left: auto; }
-.tab {
-  position: relative; border: 0; background: none; cursor: pointer;
-  font: 500 0.875rem/1 var(--font-text); color: var(--ink-2);
-  padding: 0.6rem 0.8rem; border-radius: 999px; text-decoration: none;
-  transition: color 150ms ease, background 150ms ease, transform 100ms ease-out;
-}
-.tab:hover { color: var(--ink); }
-.tab:active { transform: scale(0.96); background: var(--bg-3); }
-.tab[aria-current="page"] { color: var(--ink); background: var(--bg-2); }
-.menu-toggle {
-  display: none; margin-left: auto; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  border: 0; background: var(--bg-2); color: var(--ink); cursor: pointer;
-  place-items: center; transition: transform 100ms ease-out;
-}
-.menu-toggle:active { transform: scale(0.92); }
-.menu-toggle svg { width: 1.1rem; height: 1.1rem; }
+.wrap { width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto; }
+.skip { position: absolute; left: var(--gut); top: -100px; z-index: 100; background: var(--navy); color: #fff; padding: 12px 16px; text-decoration: none; }
+.skip:focus { top: 12px; }
 
-/* Mobile menu sheet grows from the menu button */
-.sheet {
-  position: fixed; z-index: 25;
-  top: calc(env(safe-area-inset-top, 0px) + 3.75rem);
-  right: max(12px, env(safe-area-inset-right, 0px));
-  width: min(18rem, calc(100vw - 24px));
-  padding: 0.5rem; border-radius: 1.25rem;
-  background: var(--glass);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-line);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-  transform-origin: top right;
-  transform: scale(0.9); opacity: 0; pointer-events: none;
-  transition: transform 350ms var(--ease), opacity 200ms ease;
-}
-.sheet.open { transform: scale(1); opacity: 1; pointer-events: auto; }
-.sheet .tab { display: block; width: 100%; text-align: left; padding: 0.85rem 1rem; font-size: 1rem; }
-@media (max-width: 760px) {
-  .tabs { display: none; }
-  .menu-toggle { display: grid; }
-}
+.label { font: 500 0.8125rem/1.3 var(--font-text); letter-spacing: 0.02em; color: var(--muted); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
 
-/* ---------- Buttons ---------- */
+/* ---------- links and buttons: the hover layer ---------- */
+.link {
+  text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 380ms var(--ease); padding-bottom: 2px;
+}
+.link:hover, .link:focus-visible { background-size: 100% 1px; }
+.link--on { background-size: 100% 1px; }
+.link--on:hover { background-size: 0 1px; background-position: 100% 100%; }
+.arrow { display: inline-block; transition: transform 300ms var(--ease); }
+a:hover .arrow, button:hover .arrow { transform: translateX(3px); }
+
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-  padding: 0.8rem 1.35rem; border-radius: 999px; border: 0; cursor: pointer;
-  font: 600 0.95rem/1 var(--font-text); letter-spacing: -0.005em; text-decoration: none;
-  transition: transform 100ms ease-out, background 200ms ease, box-shadow 200ms ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 2px; cursor: pointer;
+  font: 500 0.95rem/1 var(--font-text); letter-spacing: 0.005em; text-decoration: none; white-space: nowrap;
+  transition: transform 220ms var(--ease), background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
-.btn:active { transform: scale(0.97); }
-.btn-light { background: #ffffff; color: #13254d; }
-.btn-light:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
-.btn-ghost { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
-.btn-navy { background: var(--navy); color: var(--navy-ink); }
-.btn-navy:hover { background: var(--navy-2); }
-.btn-soft { background: var(--chip); color: var(--chip-ink); }
-.btn-sm { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); transition-duration: 90ms; }
+.btn--fill { background: var(--navy); color: #fff; }
+.btn--fill:hover { background: var(--navy-2); box-shadow: 0 8px 20px -10px rgba(19, 37, 77, 0.6); }
+.btn--line { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn--line:hover { background: var(--ink); color: var(--bg); }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: 0.875rem; }
 
-/* ---------- Views ---------- */
-.view { animation: enter 450ms var(--ease) both; }
-@keyframes enter { from { opacity: 0.001; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-section { padding-block: clamp(3.5rem, 8vw, 6rem); }
-.alt { background: var(--bg-2); }
-.sec-head { display: grid; gap: 0.6rem; margin-bottom: 2.25rem; }
-.sec-head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
-
-/* Page header (non-home views) */
-.page-head { background: var(--bg-2); padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 3rem); }
-.page-head .wrap { display: grid; gap: 0.9rem; }
-
-/* ---------- Hero ---------- */
-.hero {
-  position: relative; overflow: hidden; color: #ffffff;
-  background:
-    radial-gradient(48rem 28rem at 100% 0%, rgba(140, 165, 215, 0.28), transparent 60%),
-    linear-gradient(180deg, #0d1b3a 0%, #13254d 100%);
-  padding-block: clamp(3.5rem, 9vw, 6.5rem);
+/* ---------- header ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav);
+  background: var(--bg); border-bottom: 1px solid transparent;
+  transition: border-color 300ms ease, transform 450ms var(--ease);
 }
-.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.hero-copy { display: grid; gap: 1.4rem; min-width: 0; }
-.hero .eyebrow { color: rgba(255, 255, 255, 0.65); }
-.hero .lede { color: rgba(255, 255, 255, 0.78); }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.pill {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500;
-  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+.nav.is-scrolled { border-bottom-color: var(--line); }
+.nav.is-hidden { transform: translateY(-100%); }
+.nav__row { height: 100%; display: flex; align-items: center; gap: 32px; }
+.mark { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; font: 400 1.55rem/1 var(--font-display); letter-spacing: 0.01em; }
+.mark small { font: 500 0.75rem/1 var(--font-text); letter-spacing: 0.04em; padding: 4px 6px; border: 1px solid currentColor; border-radius: 2px; transform: translateY(-3px); }
+.nav__links { display: flex; gap: 28px; margin-left: auto; }
+.nav__links a { font-size: 0.9375rem; text-decoration: none; position: relative; padding: 6px 0; color: var(--muted); transition: color 200ms ease; }
+.nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--ink); }
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform 380ms var(--ease);
 }
-.pill svg { width: 1rem; height: 1rem; opacity: 0.8; }
-.cta { display: flex; gap: 0.7rem; flex-wrap: wrap; }
-.countdown { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.tick {
-  min-width: 5.2rem; padding: 0.85rem 1rem; border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+.nav__links a:hover::after, .nav__links a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+.nav__menu { display: none; margin-left: auto; min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer; font-weight: 500; }
+.menu {
+  position: fixed; inset: var(--nav) 0 0; z-index: 49; background: var(--bg); padding: 24px var(--gut) 40px;
+  display: grid; align-content: start; gap: 4px; visibility: hidden; opacity: 0;
+  transition: opacity 300ms ease, visibility 0s linear 300ms;
 }
-.tick b { display: block; font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.tick span { display: block; margin-top: 0.4rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-.hero-photo { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.14); }
-
-/* Photo placeholder frame */
-.photo { background: var(--bg-2); color: var(--ink-3); aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; overflow: hidden; }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.photo-empty { display: grid; justify-items: center; gap: 0.6rem; font-size: 0.875rem; font-weight: 500; }
-.photo-empty svg { width: 2.25rem; height: 2.25rem; opacity: 0.7; }
-.hero-photo .photo { background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.6); }
-.photo-cap { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.6rem; }
-
-/* ---------- Stats ---------- */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-.stat { background: var(--surface); padding: 1.6rem 1.5rem; display: grid; gap: 0.2rem; }
-.stat b { font: 700 clamp(2.2rem, 5vw, 3.25rem)/1 var(--font-display); letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.stat span { color: var(--ink-2); font-weight: 500; }
-
-/* Notice */
-.notice { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem 1.4rem; border-radius: var(--radius); background: var(--chip); color: var(--chip-ink); }
-.notice svg { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
-.notice b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
-.notice p { color: inherit; opacity: 0.85; }
-
-/* ---------- Committees ---------- */
-.seg {
-  position: relative; display: inline-grid; justify-self: start; grid-auto-flow: column; grid-auto-columns: 1fr;
-  padding: 0.25rem; border-radius: 999px; background: var(--bg-3);
+.menu.is-open { visibility: visible; opacity: 1; transition: opacity 300ms ease; }
+.menu a { font: 400 2.4rem/1.15 var(--font-display); text-decoration: none; padding: 6px 0; border-bottom: 1px solid var(--line);
+  transform: translateY(12px); opacity: 0; transition: transform 500ms var(--ease), opacity 400ms ease; }
+.menu.is-open a { transform: none; opacity: 1; }
+.menu.is-open a:nth-child(2) { transition-delay: 40ms; } .menu.is-open a:nth-child(3) { transition-delay: 80ms; }
+.menu.is-open a:nth-child(4) { transition-delay: 120ms; } .menu.is-open a:nth-child(5) { transition-delay: 160ms; }
+.menu.is-open a:nth-child(6) { transition-delay: 200ms; } .menu.is-open a:nth-child(7) { transition-delay: 240ms; }
+.menu .btn { margin-top: 24px; justify-self: start; font-family: var(--font-text); }
+@media (max-width: 960px) {
+  .nav__links, .nav .btn { display: none; }
+  .nav__menu { display: inline-flex; align-items: center; }
 }
-.seg-thumb {
-  position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; border-radius: 999px;
-  background: var(--surface); box-shadow: 0 1px 3px rgba(15, 26, 51, 0.15);
-  transition: transform 380ms var(--ease), width 380ms var(--ease);
+
+/* ---------- sections ---------- */
+main > section { padding: var(--padt) 0 var(--padb); }
+.band { background: var(--surface); }
+.head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: end; margin-bottom: var(--s-8); }
+.head > :last-child { justify-self: start; }
+@media (max-width: 860px) { .head { grid-template-columns: 1fr; margin-bottom: var(--s-7); } }
+
+/* ---------- hero ---------- */
+.hero { padding: var(--nav) 0 0 !important; min-height: 100svh; display: grid; grid-template-rows: minmax(260px, 1fr) auto; }
+.hero__photo { margin: 0; position: relative; overflow: hidden; background: var(--surface-2); }
+.hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.hero__text { padding: 40px 0 48px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px 48px; align-items: end; }
+.hero__notice { font-size: var(--t-small); color: var(--muted); margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.hero__notice { gap: 4px 0; }
+.hero__notice span + span { border-left: 1px solid var(--line); margin-left: 12px; padding-left: 12px; }
+.hero h1 .l { display: block; }
+.hero__side { display: grid; gap: 24px; }
+.hero__side .lead { color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 860px) {
+  .hero__text { grid-template-columns: 1fr; padding: 28px 0 32px; }
+  .hero { grid-template-rows: minmax(240px, 1fr) auto; }
 }
-.seg button {
-  position: relative; z-index: 1; border: 0; background: none; cursor: pointer;
-  padding: 0.55rem 1.1rem; border-radius: 999px; white-space: nowrap;
-  font: 600 0.85rem/1 var(--font-text); color: var(--ink-2);
-  transition: color 200ms ease, transform 100ms ease-out;
+@media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+
+/* the hero's one entrance: the photograph is uncovered from its foot and settles, the words rise in after it */
+@keyframes uncover { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+.enter .hero__photo { animation: uncover 1200ms var(--ease) both; }
+.enter .hero__photo img { animation: settle 1800ms var(--ease) both; }
+.enter .hero [data-rise] { animation: rise 900ms var(--ease) both; animation-delay: calc(350ms + var(--i, 0) * 90ms); }
+.mo-safe .hero__photo, .mo-safe .hero__photo img, .mo-safe .hero [data-rise] { animation: none; }
+
+/* ---------- when and where ---------- */
+.type-moment { font: 400 clamp(3rem, 1.4rem + 6.6vw, 7.5rem)/0.95 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-8); }
+.type-moment a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 96% / 0 2px no-repeat; transition: background-size 600ms var(--ease); }
+.type-moment a:hover { background-size: 100% 2px; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.visit { background: var(--surface); padding: 40px; display: grid; gap: 28px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+.fact { display: grid; gap: 6px; align-content: start; }
+.fact b { font-weight: 500; font-size: 1.125rem; line-height: 1.4; }
+.fact--wide { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); }
+.frame { margin: 0; overflow: hidden; background: var(--surface-2); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+a.frame:hover img, .frame--zoom:hover img { transform: scale(1.03); }
+.r43 { aspect-ratio: 4 / 3; } .r45 { aspect-ratio: 4 / 5; } .r11 { aspect-ratio: 1 / 1; } .r32 { aspect-ratio: 3 / 2; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .visit { padding: 24px; }
 }
-.seg button:active { transform: scale(0.96); }
-.seg button[aria-pressed="true"] { color: var(--ink); }
+@media (max-width: 460px) { .facts { grid-template-columns: 1fr; } }
 
-.com-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: start; }
-.com {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  transition: box-shadow 300ms var(--ease), transform 100ms ease-out;
+/* ---------- about ---------- */
+.about .mo-wh__text { font-family: var(--font-display); font-size: var(--t-h2); line-height: 1.12; letter-spacing: var(--display-tracking); max-width: 30ch; margin-top: var(--s-5); font-size: clamp(2rem, 1.2rem + 3vw, 4.2rem); line-height: 1.06; }
+.about h2 { font: 500 var(--t-small)/1.3 var(--font-text); letter-spacing: 0.02em; color: var(--muted); }
+.about__foot { margin-top: var(--s-9); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 24px; border-top: 1px solid var(--line); padding-top: 32px; align-items: start; }
+.stat b { display: block; font: 400 clamp(3rem, 2rem + 3vw, 5rem)/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); }
+.about__foot p.muted { max-width: 46ch; }
+@media (max-width: 860px) { .about__foot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .about__foot p.muted { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .about__foot { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- committees ---------- */
+.seg { display: inline-flex; position: relative; border: 1px solid var(--ink); border-radius: 2px; padding: 3px; }
+.seg__thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; background: var(--ink); border-radius: 1px; transition: transform 500ms var(--ease), width 500ms var(--ease); }
+.seg button { position: relative; z-index: 1; min-height: 40px; padding: 0 18px; border: 0; background: none; cursor: pointer; font-weight: 500; font-size: 0.9rem; transition: color 300ms ease; }
+.seg button[aria-pressed="true"] { color: var(--bg); }
+.com-tools { display: grid; gap: 14px; }
+.coms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--ink); }
+.com { border-bottom: 1px solid var(--line); }
+.com[hidden] { display: none; }
+.com__btn {
+  width: 100%; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline;
+  padding: 22px 0; border: 0; background: none; cursor: pointer; text-align: left;
 }
-.com:hover { box-shadow: var(--shadow); }
-.com-btn {
-  width: 100%; display: grid; gap: 0.75rem; text-align: left; cursor: pointer;
-  padding: 1.35rem 1.4rem; border: 0; background: none; color: inherit; font: inherit; border-radius: var(--radius);
-  transition: transform 100ms ease-out;
+.com__n { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.com__name { font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1.05 var(--font-display); letter-spacing: -0.01em; transition: transform 450ms var(--ease); }
+.com__btn:hover .com__name { transform: translateX(6px); }
+.com__meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--muted); font-size: 0.95rem; }
+.com__block { grid-column: 3; grid-row: 1; font-size: var(--t-small); font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+.plus { width: 14px; height: 14px; position: relative; display: inline-block; }
+.plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; transition: transform 450ms var(--ease); }
+.plus::after { transform: rotate(90deg); }
+.com.is-open .plus::after { transform: rotate(0deg); }
+.com__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 550ms var(--ease); }
+.com.is-open .com__body { grid-template-rows: 1fr; }
+.com__body > div { overflow: hidden; min-height: 0; }
+.topics { padding: 0 0 24px 3.4rem; display: grid; gap: 10px; }
+.topic { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); }
+.com-note { margin-top: 32px; color: var(--muted); }
+@media (max-width: 860px) { .coms { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .com__btn { grid-template-columns: 2rem minmax(0, 1fr) auto; } .topics { padding-left: 3rem; } }
+
+/* ---------- photo chapters: page tweaks on top of the moment's own CSS ---------- */
+#day .mo-ph__head h2 { margin-bottom: 4px; }
+#day .mo-ph__head p { color: var(--muted); font-size: var(--t-lead); }
+#day.is-live .mo-ph__panel { background: var(--bg); }
+#day .mo-ph__ch p { color: var(--muted); }
+#day .mo-ph__pic img { object-position: 50% 45%; }
+
+/* ---------- schedule ---------- */
+.sched { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.sched__col h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.sched__col h3 span { font: 400 var(--t-small)/1.4 var(--font-text); color: var(--muted); letter-spacing: 0; }
+.slot { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: background-color 300ms ease, padding 400ms var(--ease); }
+.slot:hover { background: var(--surface); padding-left: 12px; }
+.slot time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.slot b { font-weight: 500; font-size: 1.0625rem; }
+.slot--session b { color: var(--navy); }
+.slot--session b::after { content: " · committee"; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.sched__coms { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
+.sched__coms b { color: var(--ink); font-weight: 500; }
+.sched__note { margin-top: var(--s-8); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; padding-top: 28px; border-top: 1px solid var(--line); max-width: 760px; }
+.sched__note svg { width: 28px; height: 28px; margin-top: 2px; }
+.sched__note b { font-weight: 500; display: block; font-size: 1.125rem; }
+@media (max-width: 860px) { .sched { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .slot { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- photo wall ---------- */
+.wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.wall .frame { grid-column: span 4; aspect-ratio: 4 / 3; }
+.wall .frame:nth-child(1) { grid-column: span 7; aspect-ratio: auto; grid-row: span 2; }
+.wall .frame:nth-child(2), .wall .frame:nth-child(3) { grid-column: span 5; aspect-ratio: auto; }
+@media (max-width: 860px) {
+  .wall { grid-template-columns: 1fr 1fr; }
+  .wall .frame, .wall .frame:nth-child(n) { grid-column: span 1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .wall .frame:nth-child(1), .wall .frame:nth-child(6) { grid-column: 1 / -1; }
 }
-.com-btn:active { transform: scale(0.985); }
-.com-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--chip); color: var(--chip-ink); }
-.tag.b2 { background: var(--navy); color: var(--navy-ink); }
-.com-name { font: 700 1.6rem/1.1 var(--font-display); letter-spacing: -0.025em; }
-.com-full { color: var(--ink-3); font-size: 0.875rem; margin-top: -0.4rem; }
-.com-count { color: var(--ink-2); font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
-.chev { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); transition: transform 380ms var(--ease); }
-.chev svg { width: 0.9rem; height: 0.9rem; }
-.com.open .chev { transform: rotate(180deg); }
-.com-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 380ms var(--ease); }
-.com.open .com-body { grid-template-rows: 1fr; }
-.com-body > div { overflow: hidden; min-height: 0; }
-.topics { list-style: none; margin: 0; padding: 0 1.4rem 1.35rem; display: grid; gap: 0.6rem; }
-.topic { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.8rem 0.9rem; border-radius: 0.9rem; background: var(--bg-2); }
-.topic > span:first-child { min-width: 0; font-weight: 500; font-size: 0.95rem; line-height: 1.35; }
 
-/* ---------- Schedule ---------- */
-.sched-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--ink-2); }
-.sched-meta b { color: var(--ink); }
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.slot { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.slot time { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; }
-.slot b { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -0.01em; }
-.slot.session b::after { content: "Committee"; margin-left: 0.6rem; font: 600 0.65rem/1 var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--chip); color: var(--chip-ink); vertical-align: 0.2em; }
-.block-list { color: var(--ink-2); font-size: 0.95rem; }
-@media (max-width: 520px) { .slot { grid-template-columns: 1fr; gap: 0.2rem; } }
+/* ---------- delegates ---------- */
+.res { border-top: 1px solid var(--ink); }
+.res li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.res .n { color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; padding-top: 6px; }
+.res h3 { font-size: 1.6rem; margin-bottom: 6px; }
+.res p { color: var(--muted); max-width: 52ch; }
+.res .link { color: var(--ink); font-weight: 500; display: inline-block; margin-top: 10px; }
+.delegates .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; }
+.delegates .frame { position: sticky; top: calc(var(--nav) + 24px); }
+@media (max-width: 860px) { .delegates .split { grid-template-columns: 1fr; } .delegates .frame { position: static; } }
 
-/* ---------- Cards / grids ---------- */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.two > * { min-width: 0; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: grid; gap: 0.6rem; align-content: start; }
-.card .icon { width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; display: grid; place-items: center; background: var(--chip); color: var(--chip-ink); }
-.card .icon svg { width: 1.25rem; height: 1.25rem; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.gallery .photo:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-.sched-photo { margin: 0; }
-.sched-photo .photo { border-radius: var(--radius); aspect-ratio: 3 / 2; }
-.gallery .photo { border-radius: var(--radius); border: 1px solid var(--line); }
+/* ---------- footer: contact, the navy band ---------- */
+.closing { background: var(--navy); color: var(--on-navy); padding: var(--padt) 0 32px; }
+.closing ::selection { background: #fff; color: var(--navy); }
+.closing :focus-visible { outline-color: #fff; }
+.closing .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; }
+.closing h2 { margin-bottom: 16px; }
+.closing .lead { color: var(--on-navy-muted); margin-bottom: 40px; }
+.contacts { border-top: 1px solid rgba(255, 255, 255, 0.4); }
+.contact { display: grid; grid-template-columns: 10rem minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.contact .label { color: var(--on-navy-muted); }
+.contact .v { font-size: 1.125rem; overflow-wrap: anywhere; }
+.copy { min-height: 40px; padding: 0 14px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 2px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms var(--ease); text-decoration: none; display: inline-flex; align-items: center; }
+.copy:hover { background: #fff; color: var(--navy); transform: translateY(-2px); }
+.copy:active { transform: scale(0.97); }
+.closing address { font-style: normal; margin-top: 32px; display: grid; gap: 4px; color: var(--on-navy-muted); }
+.closing address a { color: #fff; font-size: 1.125rem; }
+.closing .frame { background: rgba(255, 255, 255, 0.08); }
+.bigname { margin: var(--s-9) 0 0; font: 400 calc(min(100vw - 2 * var(--gut), 1280px) / 3.45)/0.8 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; overflow: hidden; color: #fff; user-select: none; }
+.legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--t-small); color: var(--on-navy-muted); }
+.legal a { color: #fff; }
+@media (max-width: 860px) { .closing .split { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .contact { grid-template-columns: minmax(0, 1fr) auto; } .contact .label { grid-column: 1 / -1; } }
 
-/* Contact rows */
-.contact-list { display: grid; gap: 0.75rem; }
-.contact-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
-.contact-row .label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
-.contact-row .value { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
-.contact-row > div { min-width: 0; flex: 1; display: grid; gap: 0.15rem; }
-.copy { flex: none; }
-
-/* Footer */
-footer { background: var(--navy); color: var(--navy-soft); padding-block: 2.5rem; font-size: 0.9rem; }
-.foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
-footer .brand { color: #ffffff; }
-footer .brand svg { color: #ffffff; }
-footer a { color: #ffffff; }
-.credit { flex-basis: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
-
-.toast {
-  position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 40;
-  transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
-  padding: 0.7rem 1.1rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 0.9rem;
-  transition: transform 350ms var(--ease), opacity 200ms ease;
-}
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 2px; font-weight: 500; font-size: 0.9rem; transition: transform 400ms var(--ease), opacity 250ms ease; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-@media (max-width: 860px) {
-  .hero-grid, .two { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery .photo:first-child { grid-row: auto; aspect-ratio: 3 / 2; }
-}
-@media (max-width: 520px) {
-  .stats { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-  .tick { min-width: 0; flex: 1; padding: 0.75rem; }
-  .tick b { font-size: 1.5rem; }
-}
-
-/* Lenis smooth scroll */
+/* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Split-text headline (React Bits SplitText, ported) */
-.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.split-word > span { display: inline-block; will-change: transform; }
-
-/* Spotlight cards (React Bits SpotlightCard, ported) */
-.spot { position: relative; isolation: isolate; }
-.spot::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 60%);
-  opacity: 0; transition: opacity 300ms ease;
-}
-.spot:hover::before { opacity: 1; }
-
-a, button, [role="button"] { cursor: pointer; }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color !important; transition-duration: 150ms !important; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .bar, .sheet { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
-}
-@media (prefers-contrast: more) {
-  :root { --line: rgba(15, 26, 51, 0.45); --ink-2: #26304a; --ink-3: #39435c; }
-  .bar, .sheet { background: var(--bg); backdrop-filter: none; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+  .btn:hover, .copy:hover { transform: none; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="globe" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M5.5 9.5h21M5.5 22.5h21"/></symbol>
-  <symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-  <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="nophone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></symbol>
-  <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
-  <symbol id="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-  <symbol id="flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
-  <symbol id="image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
-  <symbol id="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></symbol>
-  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
-</svg>
-
-<header class="bar">
-  <div class="wrap bar-inner">
-    <a class="brand" href="#home" data-nav="home"><svg><use href="#globe"/></svg>METMUNC</a>
-    <nav class="tabs" aria-label="Main">
-      <a class="tab" href="#home" data-nav="home">Home</a>
-      <a class="tab" href="#about" data-nav="about">About</a>
-      <a class="tab" href="#committees" data-nav="committees">Committees</a>
-      <a class="tab" href="#schedule" data-nav="schedule">Schedule</a>
-      <a class="tab" href="#delegates" data-nav="delegates">Delegates</a>
-      <a class="tab" href="#contact" data-nav="contact">Contact</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__row">
+    <a class="mark" href="#top" aria-label="METMUNC 55, back to top">METMUNC <small data-conf-number>55</small></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#committees">Committees</a>
+      <a href="#day">The day</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#delegates">Delegates</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
-      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h12M3 12h12"/></svg>
-    </button>
+    <a class="btn btn--fill btn--sm" href="#" data-program>Conference program</a>
+    <button class="nav__menu" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
-<nav class="sheet" id="sheet" aria-label="Menu">
-  <a class="tab" href="#home" data-nav="home">Home</a>
-  <a class="tab" href="#about" data-nav="about">About</a>
-  <a class="tab" href="#committees" data-nav="committees">Committees</a>
-  <a class="tab" href="#schedule" data-nav="schedule">Schedule</a>
-  <a class="tab" href="#delegates" data-nav="delegates">Delegates</a>
-  <a class="tab" href="#contact" data-nav="contact">Contact</a>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#about">About</a>
+  <a href="#committees">Committees</a>
+  <a href="#day">The day</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#delegates">Delegates</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn--fill" href="#" data-program>Conference program</a>
 </nav>
 
 <main id="main">
 
-<!-- ================= HOME ================= -->
-<div class="view" data-view="home">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Plainview–Old Bethpage JFK High School</span>
-        <h1>METMUNC <span data-conf-number>55</span></h1>
-        <p class="lede">One of Long Island's longest-running Model UN conferences. Eleven committees, one day of debate, and delegates from across the region.</p>
-        <div class="hero-meta">
-          <span class="pill"><svg><use href="#cal"/></svg><span data-conf-date>Saturday, December 20</span></span>
-          <span class="pill"><svg><use href="#clock"/></svg><span data-conf-time>8:30 AM – 5:00 PM</span></span>
-          <span class="pill"><svg><use href="#pin"/></svg>Plainview, NY</span>
-        </div>
-        <div class="cta">
-          <a class="btn btn-light" href="#committees">Explore committees <svg width="16" height="16"><use href="#arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#schedule">See the schedule</a>
-          <a class="btn btn-ghost" href="#" data-program>Conference program</a>
-        </div>
-        <div class="countdown" id="countdown" aria-label="Time until the conference">
-          <div class="tick"><b data-cd="d">--</b><span>Days</span></div>
-          <div class="tick"><b data-cd="h">--</b><span>Hours</span></div>
-          <div class="tick"><b data-cd="m">--</b><span>Minutes</span></div>
-        </div>
-      </div>
-      <div class="hero-photo" data-parallax><div class="photo"><img src="img/metmunc54-07.jpg" alt="Delegates in suits posing together at METMUNC 54" fetchpriority="high"></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap" style="display:grid; gap:2rem">
-      <div class="stats" data-reveal>
-        <div class="stat"><b data-count="55">55</b><span>Conferences</span></div>
-        <div class="stat"><b data-count="146">146</b><span>Club members</span></div>
-        <div class="stat"><b data-count="55">55</b><span>Years</span></div>
-      </div>
-      <div class="notice" data-reveal>
-        <svg><use href="#nophone"/></svg>
-        <div><b>This is a tech-free conference.</b><p>Laptops and phones stay put away during committee sessions. Bring printed research and position papers.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <div data-reveal class="sec-head sec-head-row">
-        <div style="display:grid; gap:0.6rem"><span class="eyebrow">Committees</span><h2>Eleven committees. One day.</h2></div>
-        <a class="btn btn-soft btn-sm" href="#committees">All committees <svg width="14" height="14"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="com-grid" id="home-committees"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div data-reveal class="sec-head"><span class="eyebrow">Past conferences</span><h2>Moments from METMUNC 54</h2></div>
-      <div class="gallery" data-reveal-stagger>
-        <div class="photo"><img src="img/metmunc54-14.jpg" alt="The auditorium full of delegates at the METMUNC 54 opening ceremony" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-03.jpg" alt="Delegates raising their placards to vote in committee" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-01.jpg" alt="Delegates smiling at lunch in the cafeteria" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-10.jpg" alt="A committee group photo in front of the board" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-13.jpg" alt="Delegates raising placards during a moderated caucus" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-06.jpg" alt="A delegate speaking at the podium in committee" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-09.jpg" alt="Delegates working on a draft resolution together" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-05.jpg" alt="Delegates at a cafeteria table during lunch" loading="lazy"></div>
-        <div class="photo"><img src="img/metmunc54-12.jpg" alt="A full committee posing for a group photo" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= ABOUT ================= -->
-<div class="view" data-view="about" hidden>
-  <div class="page-head"><div class="wrap"><span class="eyebrow">About us</span><h1>Plainview MetMUNC</h1></div></div>
-  <section>
-    <div class="wrap two">
-      <div class="prose">
-        <p>MetMUNC, the official Model United Nations club of Plainview–Old Bethpage JFK High School, strives to educate, inspire, and prepare the future generation of political thinkers and debaters. Our club is a friendly community that is passionate about learning, socializing, and compromising. Members have the opportunity to make friends, debate fiercely in conferences, and most importantly, have fun!</p>
-        <p>Through 55 years of conferences, thousands of club members, and hundreds of committees, MetMUNC has established itself as one of the highest quality and most professional conferences on Long Island. Our staff is constantly working to improve our conference, brainstorming new ideas to make each conference more unique than the last.</p>
-      </div>
+  <!-- Hero: the opening ceremony in the auditorium, the words on the paper below it -->
+  <section class="hero" id="top">
+    <figure class="hero__photo"><img src="img/metmunc54-14.jpg" alt="The auditorium full of delegates at the METMUNC 54 opening ceremony" fetchpriority="high"></figure>
+    <div class="wrap hero__text">
       <div>
-        <div class="photo" style="border-radius:var(--radius); border:1px solid var(--line)"><img src="img/metmunc54-11.jpg" alt="A large group of METMUNC 54 delegates and staff posing in a classroom" loading="lazy"></div>
+        <p class="hero__notice" data-rise style="--i:0"><span>Saturday, December 20</span><span class="num" data-conf-time>8:30 AM – 5:00 PM</span><span id="countdown" hidden></span></p>
+        <h1 data-rise style="--i:1"><span class="l">METMUNC <span data-conf-number>55</span>,</span> <span class="l">Model UN in Plainview</span></h1>
+      </div>
+      <div class="hero__side">
+        <p class="lead" data-rise style="--i:2">Eleven committees and one full day of debate, run by the students of Plainview–Old Bethpage JFK High School.</p>
+        <div class="actions" data-rise style="--i:3">
+          <a class="btn btn--fill" href="#committees">See the committees <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--line" href="#schedule">View the schedule</a>
+        </div>
       </div>
     </div>
   </section>
-  <section class="alt">
+
+  <!-- When and where -->
+  <section id="visit">
     <div class="wrap">
-      <div class="stats" data-reveal>
-        <div class="stat"><b data-count="55">55</b><span>Conferences</span></div>
-        <div class="stat"><b data-count="146">146</b><span>Club members</span></div>
-        <div class="stat"><b data-count="55">55</b><span>Years</span></div>
+      <h2 class="label" style="font-family:var(--font-text);font-size:var(--t-small);margin-bottom:20px">When and where</h2>
+      <p class="type-moment"><a href="https://www.google.com/maps/search/?api=1&amp;query=Plainview-Old+Bethpage+JFK+High+School" target="_blank" rel="noopener">Plainview, New York</a></p>
+      <div class="split">
+        <div class="visit">
+          <div class="facts">
+            <div class="fact"><span class="label">Date</span><b data-conf-date>Saturday, December 20</b></div>
+            <div class="fact"><span class="label">Time</span><b class="num" data-conf-time>8:30 AM – 5:00 PM</b></div>
+            <div class="fact"><span class="label">Where</span><b>Plainview–Old Bethpage JFK High School</b></div>
+            <div class="fact"><span class="label">Format</span><b>One day, two committee blocks with staggered lunches</b></div>
+            <div class="fact fact--wide"><span class="label">Address</span><b>50 Kennedy Dr, Plainview, NY 11803</b>
+              <a class="link link--on" href="https://www.google.com/maps/search/?api=1&amp;query=50+Kennedy+Dr+Plainview+NY+11803" target="_blank" rel="noopener" style="justify-self:start;margin-top:6px">Get directions <span class="arrow" aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <figure class="frame frame--zoom r43"><img src="img/metmunc54-07.jpg" alt="Delegates in suits posing together at METMUNC 54" loading="lazy" width="1145" height="757"></figure>
       </div>
     </div>
   </section>
-</div>
 
-<!-- ================= COMMITTEES ================= -->
-<div class="view" data-view="committees" hidden>
-  <div class="page-head"><div class="wrap">
-    <span class="eyebrow">Committees &amp; background guides</span>
-    <h1>Committees</h1>
-    <p class="lede">We have 11 committees this year. Tap a committee to see its topics and background guides. Questions for your chairs? Email <b>pobmetmunc@gmail.com</b> and we'll put you in touch.</p>
-  </div></div>
-  <section>
-    <div class="wrap" style="display:grid; gap:1.75rem">
-      <div class="seg" id="com-filter" role="group" aria-label="Filter committees">
-        <span class="seg-thumb"></span>
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="1" aria-pressed="false">Block 1</button>
-        <button type="button" data-filter="2" aria-pressed="false">Block 2</button>
+  <!-- About: the one statement, its words turn to ink as it crosses the screen -->
+  <section class="about band" id="about" data-moment="word-highlight">
+    <div class="wrap">
+      <h2>About METMUNC</h2>
+      <p class="mo-wh__text">MetMUNC is the Model UN club of Plainview–Old Bethpage JFK High School. For <strong>55 years</strong> our students have run this conference themselves, and made it one of the most professional on Long Island.</p>
+      <div class="about__foot">
+        <div class="stat"><b>55</b><span>years of conferences</span></div>
+        <div class="stat"><b>146</b><span>club members</span></div>
+        <div class="stat"><b data-com-count>11</b><span>committees this year</span></div>
+        <p class="muted">A friendly community that cares about learning, debating and compromise. Members make friends, argue hard in committee and, most of all, have fun. Our staff keeps working to make each conference better than the last.</p>
       </div>
-      <div class="com-grid" id="all-committees"></div>
     </div>
   </section>
-</div>
 
-<!-- ================= SCHEDULE ================= -->
-<div class="view" data-view="schedule" hidden>
-  <div class="page-head"><div class="wrap">
-    <span class="eyebrow">Conference schedule</span>
-    <h1 data-conf-date>Saturday, December 20</h1>
-    <p class="lede"><span data-conf-time>8:30 AM – 5:00 PM</span> at Plainview–Old Bethpage JFK High School. Committees run in two blocks with staggered lunches.</p>
-  </div></div>
-  <section>
-    <div class="wrap" style="display:grid; gap:1.75rem; max-width:52rem">
-      <div class="seg" id="block-switch" role="group" aria-label="Choose block">
-        <span class="seg-thumb"></span>
-        <button type="button" data-block="1" aria-pressed="true">Block 1</button>
-        <button type="button" data-block="2" aria-pressed="false">Block 2</button>
+  <!-- Committees -->
+  <section id="committees">
+    <div class="wrap">
+      <div class="head">
+        <h2>Eleven committees, two blocks</h2>
+        <div class="com-tools">
+          <div class="seg" id="com-filter" role="group" aria-label="Filter committees by block">
+            <span class="seg__thumb" aria-hidden="true"></span>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="1" aria-pressed="false">Block 1</button>
+            <button type="button" data-filter="2" aria-pressed="false">Block 2</button>
+          </div>
+        </div>
       </div>
-      <p class="block-list" id="block-list"></p>
-      <ol class="timeline" id="timeline"></ol>
-      <div class="notice" data-reveal>
-        <svg><use href="#nophone"/></svg>
-        <div><b>This is a tech-free conference.</b><p>Plan to work from printed materials during every committee session.</p></div>
-      </div>
-      <figure class="sched-photo" data-reveal><div class="photo"><img src="img/metmunc54-04.jpg" alt="Delegates listening to a speaker at the front of a committee room" loading="lazy"></div><figcaption class="photo-cap">Committee session at METMUNC 54</figcaption></figure>
+      <ol class="coms" id="coms"></ol>
+      <p class="com-note">Open a committee to see its topics and background guides. Questions for your chairs? Email <a class="link link--on" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a> and we will put you in touch.</p>
     </div>
   </section>
-</div>
 
-<!-- ================= DELEGATES ================= -->
-<div class="view" data-view="delegates" hidden>
-  <div class="page-head"><div class="wrap">
-    <span class="eyebrow">For delegates &amp; advisors</span>
-    <h1>Delegate resources</h1>
-  </div></div>
-  <section>
-    <div class="wrap cards" data-reveal-stagger>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#flag"/></svg></span>
-        <h3>Country assignments</h3>
-        <p class="muted">For school delegations: after assigning countries to your delegates, please email <b>pobmetmunc@gmail.com</b> with the names for each country assignment. Feel free to contact us if there are any issues!</p>
-      </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#doc"/></svg></span>
-        <h3>Background guides</h3>
-        <p class="muted">Every committee has a guide for each topic. Read them before you write your position paper.</p>
-        <a class="btn btn-soft btn-sm" href="#committees" style="justify-self:start">Go to committees</a>
-      </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#cal"/></svg></span>
-        <h3>Conference program</h3>
-        <p class="muted">The program for the conference role play. For times, see the <a href="#schedule">schedule</a>.</p>
-        <a class="btn btn-navy btn-sm" href="#" data-program style="justify-self:start">Open the program <svg width="14" height="14"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#nophone"/></svg></span>
-        <h3>Tech-free conference</h3>
-        <p class="muted">No laptops or phones during committee sessions. Bring printed research and position papers.</p>
-      </div>
+  <!-- How the day goes: four photographs, one at a time, as the page scrolls -->
+  <section class="band" id="day" data-moment="photo-chapters">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2>How the day goes</h2><p>Registration at 8:30, closing ceremony at 4:30.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/metmunc54-06.jpg" alt="A delegate speaking at the podium in committee" loading="lazy" width="1145" height="763"></figure>
+          <h3>Committee opens</h3>
+          <p>After registration and the opening ceremony, every committee starts its first session at 9:30.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/metmunc54-01.jpg" alt="Delegates smiling at lunch in the cafeteria" loading="lazy" width="1145" height="770"></figure>
+          <h3>Lunch, by block</h3>
+          <p>Block 1 eats at 11:45 and Block 2 at 12:30, so the cafeteria never gets crowded.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/metmunc54-03.jpg" alt="Delegates raising their placards to vote in committee" loading="lazy" width="1145" height="765"></figure>
+          <h3>The long session</h3>
+          <p>The afternoon session runs until 4:30: caucuses, draft resolutions and votes.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/metmunc54-12.jpg" alt="A full committee posing for a group photo" loading="lazy" width="1145" height="757"></figure>
+          <h3>Closing ceremony</h3>
+          <p>Everyone meets again at 4:30 to close the conference, done by 5:00.</p>
+        </li>
+      </ol>
     </div>
   </section>
-</div>
 
-<!-- ================= CONTACT ================= -->
-<div class="view" data-view="contact" hidden>
-  <div class="page-head"><div class="wrap"><span class="eyebrow">Get in touch</span><h1>Contact us</h1></div></div>
-  <section>
-    <div class="wrap two" style="align-items:start">
-      <div class="contact-list">
-        <div class="contact-row"><div><span class="label">Email</span><span class="value">pobmetmunc@gmail.com</span></div><button class="btn btn-soft btn-sm copy" data-copy="pobmetmunc@gmail.com">Copy</button></div>
-        <div class="contact-row"><div><span class="label">PR email</span><span class="value">pobjfk.pr@gmail.com</span></div><button class="btn btn-soft btn-sm copy" data-copy="pobjfk.pr@gmail.com">Copy</button></div>
-        <div class="contact-row"><div><span class="label">Advisor email</span><span class="value">bdecker@pobschools.org</span></div><button class="btn btn-soft btn-sm copy" data-copy="bdecker@pobschools.org">Copy</button></div>
-        <div class="contact-row"><div><span class="label">Instagram</span><span class="value">@pobmetmunc</span></div><a class="btn btn-soft btn-sm copy" href="https://www.instagram.com/pobmetmunc/" target="_blank" rel="noopener">Open</a></div>
+  <!-- Schedule: both blocks side by side -->
+  <section id="schedule">
+    <div class="wrap">
+      <div class="head">
+        <h2>Schedule</h2>
+        <p class="lead"><span data-conf-date>Saturday, December 20</span>, <span class="num" data-conf-time>8:30 AM – 5:00 PM</span>. Committees run in two blocks with staggered lunches.</p>
       </div>
-      <div class="card spot">
-        <span class="icon"><svg><use href="#pin"/></svg></span>
-        <h3>Plainview–Old Bethpage JFK High School</h3>
-        <p class="muted" style="user-select:all">50 Kennedy Dr, Plainview, NY 11803</p>
-        <a class="btn btn-navy btn-sm" style="justify-self:start" href="https://www.google.com/maps/search/?api=1&amp;query=50+Kennedy+Dr+Plainview+NY+11803" target="_blank" rel="noopener">Get directions <svg width="14" height="14"><use href="#arrow"/></svg></a>
+      <div class="sched" id="sched"></div>
+      <div class="sched__note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></svg>
+        <div><b>This is a tech-free conference.</b><p class="muted">Laptops and phones stay put away during committee sessions. Bring printed research and position papers.</p></div>
       </div>
     </div>
   </section>
-</div>
+
+  <!-- METMUNC 54 in photographs -->
+  <section class="band" id="photos">
+    <div class="wrap">
+      <div class="head">
+        <h2>METMUNC 54 in photographs</h2>
+        <p class="lead">Last December, in committee rooms across the school.</p>
+      </div>
+      <div class="wall">
+        <figure class="frame frame--zoom"><img src="img/metmunc54-13.jpg" alt="Delegates raising placards during a moderated caucus" loading="lazy" width="1145" height="590"></figure>
+        <figure class="frame frame--zoom"><img src="img/metmunc54-04.jpg" alt="Delegates listening to a speaker at the front of a committee room" loading="lazy" width="1145" height="770"></figure>
+        <figure class="frame frame--zoom"><img src="img/metmunc54-10.jpg" alt="A committee group photo in front of the board" loading="lazy" width="1145" height="759"></figure>
+        <figure class="frame frame--zoom"><img src="img/metmunc54-02.jpg" alt="Delegates seated in a committee session" loading="lazy" width="1145" height="766"></figure>
+        <figure class="frame frame--zoom"><img src="img/metmunc54-05.jpg" alt="Delegates at a cafeteria table during lunch" loading="lazy" width="1145" height="759"></figure>
+        <figure class="frame frame--zoom"><img src="img/metmunc54-08.jpg" alt="Delegates presenting at the front of a committee room" loading="lazy" width="1145" height="770"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delegates and advisors -->
+  <section class="delegates" id="delegates">
+    <div class="wrap split">
+      <div>
+        <h2 style="margin-bottom:var(--s-7)">For delegates and advisors</h2>
+        <ol class="res">
+          <li><span class="n">01</span><div><h3>Country assignments</h3><p>For school delegations: after you assign countries to your delegates, email <a class="link link--on" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a> with the names for each country. Contact us if there are any issues.</p></div></li>
+          <li><span class="n">02</span><div><h3>Background guides</h3><p>Every committee has a guide for each topic. Read them before you write your position paper.</p><a class="link link--on" href="#committees">Go to the committees <span class="arrow" aria-hidden="true">→</span></a></div></li>
+          <li><span class="n">03</span><div><h3>Conference program</h3><p>The program for the conference role play. For times, see the schedule.</p><a class="link link--on" href="#" data-program>Open the program <span class="arrow" aria-hidden="true">→</span></a></div></li>
+          <li><span class="n">04</span><div><h3>A tech-free conference</h3><p>No laptops or phones during committee. Bring printed research and position papers to every session.</p></div></li>
+        </ol>
+      </div>
+      <figure class="frame frame--zoom r45"><img src="img/metmunc54-09.jpg" alt="Delegates working on a draft resolution together" loading="lazy" width="1145" height="764"></figure>
+    </div>
+  </section>
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="#home"><svg><use href="#globe"/></svg>METMUNC</a>
-    <p>A student-run Model UN conference hosted by Plainview–Old Bethpage JFK High School. Faculty advisor: <span style="user-select:all">bdecker@pobschools.org</span></p>
-    <p class="credit">Website made by Arnav Thakur</p>
+<!-- Contact, and the foot of the page -->
+<footer class="closing" id="contact">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Contact us</h2>
+        <p class="lead">Questions about delegations, committees or the day itself? Write to us.</p>
+        <div class="contacts">
+          <div class="contact"><span class="label">Email</span><a class="v link" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a><button class="copy" data-copy="pobmetmunc@gmail.com">Copy</button></div>
+          <div class="contact"><span class="label">PR email</span><a class="v link" href="mailto:pobjfk.pr@gmail.com">pobjfk.pr@gmail.com</a><button class="copy" data-copy="pobjfk.pr@gmail.com">Copy</button></div>
+          <div class="contact"><span class="label">Faculty advisor</span><a class="v link" href="mailto:bdecker@pobschools.org">bdecker@pobschools.org</a><button class="copy" data-copy="bdecker@pobschools.org">Copy</button></div>
+          <div class="contact"><span class="label">Instagram</span><a class="v link" href="https://www.instagram.com/pobmetmunc/" target="_blank" rel="noopener">@pobmetmunc</a><a class="copy" href="https://www.instagram.com/pobmetmunc/" target="_blank" rel="noopener">Open</a></div>
+        </div>
+        <address>
+          <span>Plainview–Old Bethpage JFK High School</span>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=50+Kennedy+Dr+Plainview+NY+11803" target="_blank" rel="noopener">50 Kennedy Dr, Plainview, NY 11803</a>
+        </address>
+      </div>
+      <figure class="frame frame--zoom r45"><img src="img/metmunc54-11.jpg" alt="A large group of METMUNC 54 delegates and staff posing in a classroom" loading="lazy" width="1145" height="762"></figure>
+    </div>
+    <p class="bigname" aria-hidden="true">METMUNC</p>
+    <div class="legal">
+      <p>A student-run Model UN conference hosted by Plainview–Old Bethpage JFK High School. Faculty advisor: <a class="link link--on" href="mailto:bdecker@pobschools.org">bdecker@pobschools.org</a></p>
+      <p>Website made by Arnav Thakur</p>
+    </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script>
 /* ============================================================
@@ -624,13 +566,13 @@ const CONFERENCE = {
   number: "55",
   date: "Saturday, December 20",
   time: "8:30 AM – 5:00 PM",
-  start: "2026-12-20T08:30:00-05:00",   // used for the countdown
+  start: "2026-12-20T08:30:00-05:00",   // used for the "days to go" line
   programUrl: "https://pobmetmunc.github.io/site/conference%20program/program.html"
 };
 
 // topics: add each topic as { title: "...", guide: "link" } ("" = guide not posted yet)
 // a committee with no topics yet shows "Topics coming soon"
-// block: 1 or 2 (0 = not assigned yet; the block tags and filter appear once committees have blocks)
+// block: 1 or 2 (0 = not assigned yet)
 const COMMITTEES = [
   { short: "UNEP", name: "UN Environment Programme", block: 2, topics: [] },
   { short: "UNESCO", name: "UN Educational, Scientific and Cultural Organization", block: 2, topics: [] },
@@ -645,6 +587,7 @@ const COMMITTEES = [
   { short: "Interpol", name: "International Criminal Police Organization", block: 1, topics: [] }
 ];
 
+// [time, what, true = committee session]
 const SCHEDULE = {
   1: [
     ["8:30 – 9:00 AM", "Registration"],
@@ -666,114 +609,91 @@ const SCHEDULE = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Fill conference details
+// Conference details
 $$("[data-conf-number]").forEach(el => el.textContent = CONFERENCE.number);
 $$("[data-conf-date]").forEach(el => el.textContent = CONFERENCE.date);
 $$("[data-conf-time]").forEach(el => el.textContent = CONFERENCE.time);
-document.title = "METMUNC " + CONFERENCE.number;
+$$("[data-com-count]").forEach(el => el.textContent = COMMITTEES.length);
 $$("[data-program]").forEach(a => {
   if (CONFERENCE.programUrl) { a.href = CONFERENCE.programUrl; a.target = "_blank"; a.rel = "noopener"; }
   else a.addEventListener("click", e => { e.preventDefault(); toast("The program will be posted closer to the conference"); });
 });
 
-// Countdown
-function tickCountdown() {
-  const diff = new Date(CONFERENCE.start) - new Date();
-  const box = $("#countdown");
-  if (isNaN(diff)) { box.hidden = true; return; }
-  const t = Math.max(0, diff);
-  const d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60;
-  $('[data-cd="d"]').textContent = d;
-  $('[data-cd="h"]').textContent = String(h).padStart(2, "0");
-  $('[data-cd="m"]').textContent = String(m).padStart(2, "0");
-}
-tickCountdown(); setInterval(tickCountdown, 30000);
+// "N days to go" in the hero's top line
+(function daysToGo() {
+  const el = $("#countdown");
+  const start = new Date(CONFERENCE.start), now = new Date();
+  if (isNaN(start)) return;
+  const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((day(start) - day(now)) / 864e5);
+  if (days < 0) return;
+  el.textContent = days === 0 ? "Today" : days === 1 ? "Tomorrow" : days + " days to go";
+  el.hidden = false;
+})();
 
-// Committee cards
-function committeeCard(c, i) {
-  const topics = c.topics.map(t => `
-    <li class="topic"><span>${esc(t.title)}</span>${t.guide
-      ? `<a class="btn btn-navy btn-sm" href="${esc(t.guide)}" target="_blank" rel="noopener">Guide</a>`
-      : `<span class="tag">Guide soon</span>`}</li>`).join("");
+// Committees
+const pad = n => String(n).padStart(2, "0");
+$("#coms").innerHTML = COMMITTEES.map((c, i) => {
   const n = c.topics.length;
-  const list = n ? topics : `<li class="topic"><span>Topics will be announced soon.</span></li>`;
-  return `<article class="com spot" data-block="${c.block}">
-    <button class="com-btn" aria-expanded="false" aria-controls="com-${i}">
-      <span class="com-top">${c.block ? `<span class="tag ${c.block === 2 ? "b2" : ""}">Block ${c.block}</span>` : `<span class="tag">Block TBA</span>`}<span class="chev"><svg><use href="#chev"/></svg></span></span>
-      <span class="com-name">${esc(c.short)}</span>
-      <span class="com-full">${esc(c.name)}</span>
-      <span class="com-count">${n ? n + " " + (n === 1 ? "topic" : "topics") : "Topics coming soon"}</span>
+  const topics = n ? c.topics.map(t => `<li class="topic"><span>${esc(t.title)}</span>${t.guide
+      ? `<a class="link link--on" href="${esc(t.guide)}" target="_blank" rel="noopener">Background guide <span class="arrow" aria-hidden="true">→</span></a>`
+      : `<span class="muted">Guide coming soon</span>`}</li>`).join("")
+    : `<li class="topic"><span class="muted">Topics will be announced soon.</span></li>`;
+  return `<li class="com" data-block="${c.block}">
+    <button class="com__btn" aria-expanded="false" aria-controls="com-${i}">
+      <span class="com__n">${pad(i + 1)}</span>
+      <span class="com__name">${esc(c.short)}</span>
+      <span class="com__block">${c.block ? "Block " + c.block : "Block TBA"}<span class="plus" aria-hidden="true"></span></span>
+      <span class="com__meta"><span>${esc(c.name)}</span><span>${n ? n + (n === 1 ? " topic" : " topics") : "Topics coming soon"}</span></span>
     </button>
-    <div class="com-body" id="com-${i}"><div><ul class="topics">${list}</ul></div></div>
-  </article>`;
-}
-$("#all-committees").innerHTML = COMMITTEES.map(committeeCard).join("");
-$("#home-committees").innerHTML = COMMITTEES.filter(c => ["Hunger Games", "Security Council", "SCOTUS", "SOCHUM", "Historical", "Interpol"].includes(c.short))
-  .map((c, i) => committeeCard(c, "h" + i)).join("");
-document.addEventListener("click", e => {
-  const b = e.target.closest(".com-btn");
+    <div class="com__body" id="com-${i}"><div><ul class="topics">${topics}</ul></div></div>
+  </li>`;
+}).join("");
+$("#coms").addEventListener("click", e => {
+  const b = e.target.closest(".com__btn");
   if (!b) return;
-  const card = b.closest(".com");
-  const open = card.classList.toggle("open");
+  const open = b.parentElement.classList.toggle("is-open");
   b.setAttribute("aria-expanded", open);
 });
 
-// Segmented controls with a sliding thumb
-function segmented(root, onPick) {
-  const thumb = $(".seg-thumb", root);
-  const buttons = $$("button", root);
-  const place = btn => {
-    thumb.style.width = btn.offsetWidth + "px";
-    thumb.style.transform = `translateX(${btn.offsetLeft - buttons[0].offsetLeft}px)`;
-  };
-  buttons.forEach(btn => btn.addEventListener("click", () => {
-    buttons.forEach(x => x.setAttribute("aria-pressed", x === btn));
-    place(btn); onPick(btn);
-  }));
-  const sync = () => place(buttons.find(b => b.getAttribute("aria-pressed") === "true"));
-  window.addEventListener("resize", sync);
-  return sync;
-}
-const syncFilter = segmented($("#com-filter"), btn => {
-  const f = btn.dataset.filter;
-  $$("#all-committees .com").forEach(card => card.hidden = f !== "all" && card.dataset.block !== f);
-});
-function renderBlock(n) {
-  $("#timeline").innerHTML = SCHEDULE[n].map(([time, what, session]) =>
-    `<li class="slot${session ? " session" : ""}"><time>${esc(time)}</time><b>${esc(what)}</b></li>`).join("");
-  const inBlock = COMMITTEES.filter(c => c.block === +n).map(c => esc(c.short));
-  $("#block-list").innerHTML = "<b>Block " + n + ":</b> " + (inBlock.length ? inBlock.join(", ") : "committees for this block will be announced soon");
-}
-renderBlock(1);
-if (!COMMITTEES.some(c => c.block)) $("#com-filter").hidden = true;
-const syncBlock = segmented($("#block-switch"), btn => renderBlock(btn.dataset.block));
+// Block filter: a sliding thumb, and the rows glide to their new places (FLIP)
+const filter = $("#com-filter"), thumb = $(".seg__thumb", filter), segBtns = $$("button", filter);
+const placeThumb = () => {
+  const on = segBtns.find(b => b.getAttribute("aria-pressed") === "true");
+  thumb.style.width = on.offsetWidth + "px";
+  thumb.style.transform = `translateX(${on.offsetLeft - segBtns[0].offsetLeft}px)`;
+};
+segBtns.forEach(btn => btn.addEventListener("click", () => {
+  segBtns.forEach(b => b.setAttribute("aria-pressed", b === btn));
+  placeThumb();
+  const f = btn.dataset.filter, rows = $$("#coms .com");
+  const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect()]));
+  rows.forEach(r => r.hidden = f !== "all" && r.dataset.block !== f);
+  if (reduceMotion) return;
+  rows.filter(r => !r.hidden).forEach((r, i) => {
+    const a = before.get(r), b = r.getBoundingClientRect();
+    if (a) r.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.22,1,.36,1)" });
+    else r.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: i * 30, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+  });
+}));
+if (!COMMITTEES.some(c => c.block)) filter.hidden = true;
+addEventListener("resize", placeThumb);
+placeThumb();
+document.fonts && document.fonts.ready.then(placeThumb);
 
-// Views (hash routing)
-const VIEWS = $$("[data-view]").map(v => v.dataset.view);
-function show() {
-  const name = location.hash.slice(1);
-  const view = VIEWS.includes(name) ? name : "home";
-  $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== view);
-  $$("[data-nav]").forEach(a => a.dataset.nav === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  closeMenu();
-  if (VIEWS.includes(name) || !name) { if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo({ top: 0 }); }
-  requestAnimationFrame(() => { syncFilter(); syncBlock(); });
-}
-window.addEventListener("hashchange", show);
+// Schedule
+$("#sched").innerHTML = [1, 2].map(n => {
+  const coms = COMMITTEES.filter(c => c.block === n).map(c => esc(c.short));
+  return `<div class="sched__col">
+    <h3>Block ${n}<span>${coms.length} committees</span></h3>
+    <ol>${SCHEDULE[n].map(([t, what, s]) => `<li class="slot${s ? " slot--session" : ""}"><time>${esc(t)}</time><b>${esc(what)}</b></li>`).join("")}</ol>
+    <p class="sched__coms"><b>In Block ${n}:</b> ${coms.length ? coms.join(", ") : "to be announced"}</p>
+  </div>`;
+}).join("");
 
-// Mobile menu
-const sheet = $("#sheet"), toggle = $("#menu-toggle");
-function closeMenu() { sheet.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
-toggle.addEventListener("click", e => {
-  e.stopPropagation();
-  const open = sheet.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open);
-});
-document.addEventListener("click", e => { if (!sheet.contains(e.target)) closeMenu(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
-
-// Copy buttons
+// Toast and copy buttons
 let toastTimer;
 function toast(msg) {
   const t = $("#toast");
@@ -783,7 +703,7 @@ function toast(msg) {
 $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
   const text = b.dataset.copy;
   const fallback = () => {
-    const v = b.parentElement.querySelector(".value");
+    const v = b.parentElement.querySelector(".v");
     const r = document.createRange(); r.selectNodeContents(v);
     const s = getSelection(); s.removeAllRanges(); s.addRange(r);
     toast("Selected. Press Ctrl+C to copy");
@@ -791,106 +711,56 @@ $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
   try { navigator.clipboard.writeText(text).then(() => toast("Copied " + text), fallback); } catch { fallback(); }
 }));
 
-/* ---------- Motion: GSAP + ScrollTrigger + Lenis ---------- */
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+// Smooth scroll (Lenis), off under reduced motion
 let lenis = null;
-if (hasGsap && !reduceMotion) {
-  gsap.registerPlugin(ScrollTrigger);
-  if (typeof Lenis !== "undefined") {
-    lenis = new Lenis({ lerp: 0.12 });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
+if (!reduceMotion && typeof Lenis !== "undefined") {
+  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
 }
-
-// SplitText: wrap each word so it can rise into place
-function splitWords(el) {
-  if (!el.dataset.split) {
-    el.dataset.split = "1";
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.append(part); return; }
-            const w = document.createElement("span"); w.className = "split-word";
-            const i = document.createElement("span"); i.textContent = part;
-            w.append(i); frag.append(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(el);
-  }
-  return [...el.querySelectorAll(".split-word > span")];
-}
-
-// CountUp: run the stats up from 0 when they scroll into view
-function countUp(el) {
-  const end = +el.dataset.count, o = { v: 0 };
-  gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v) });
-}
-
-function animateView(view) {
-  if (!hasGsap || reduceMotion) return;
-  ScrollTrigger.getAll().forEach(t => t.kill());
-  const root = document.querySelector(`[data-view="${view}"]`);
-  const fold = innerHeight * 0.9;
-  const below = el => el.getBoundingClientRect().top > fold;   // first-screen content stays visible at rest
-
-  const h1 = root.querySelector("h1");
-  if (h1) gsap.fromTo(splitWords(h1), { yPercent: 105 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.07, overwrite: true });
-
-  root.querySelectorAll("[data-reveal]").forEach(el => {
-    if (!below(el)) return;
-    gsap.fromTo(el, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-  });
-  root.querySelectorAll("[data-reveal-stagger], .com-grid").forEach(group => {
-    const items = [...group.children].filter(below);
-    if (!items.length) return;
-    gsap.fromTo(items, { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out", stagger: 0.06,
-      scrollTrigger: { trigger: group, start: "top 85%", once: true } });
-  });
-  root.querySelectorAll("[data-count]").forEach(el => {
-    ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () => countUp(el) });
-  });
-  root.querySelectorAll("[data-parallax]").forEach(el => {
-    gsap.fromTo(el, { y: 0 }, { y: -40, ease: "none", scrollTrigger: { trigger: el, start: "top 60%", end: "bottom top", scrub: true } });
-  });
-  ScrollTrigger.refresh();
-}
-
-// Spotlight: the card glow follows the pointer
-document.addEventListener("pointermove", e => {
-  const c = e.target.closest && e.target.closest(".spot");
-  if (!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+const menu = $("#menu"), menuBtn = $("#menu-btn");
+const setMenu = open => {
+  menu.classList.toggle("is-open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "Close" : "Menu";
+  if (lenis) open ? lenis.stop() : lenis.start();
+};
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.hasAttribute("data-program")) return;
+  const id = a.getAttribute("href");
+  const target = id === "#top" ? document.body : $(id);
+  if (!target) return;
+  e.preventDefault();
+  setMenu(false);
+  if (lenis) lenis.scrollTo(id === "#top" ? 0 : target, { duration: 1.4 });
+  else (id === "#top" ? scrollTo({ top: 0 }) : target.scrollIntoView());
+  history.replaceState(null, "", id === "#top" ? location.pathname : id);
 });
+// an old link like pobjfkmun.club/#schedule still lands on its section
+if (location.hash && $(location.hash)) requestAnimationFrame(() => { $(location.hash).scrollIntoView(); });
 
-// Committee filter: cards settle in when the filter changes
-$$("#com-filter button").forEach(b => b.addEventListener("click", () => {
-  if (!hasGsap || reduceMotion) return;
-  const shown = $$("#all-committees .com").filter(c => !c.hidden);
-  gsap.fromTo(shown, { y: 12, autoAlpha: 0.4 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out", stagger: 0.03, overwrite: true });
-  ScrollTrigger.refresh();
-}));
-// Opening a committee card changes the page height
-document.addEventListener("transitionend", e => {
-  if (hasGsap && e.target.classList && e.target.classList.contains("com-body")) ScrollTrigger.refresh();
-});
-
-function currentView() { const n = location.hash.slice(1); return VIEWS.includes(n) ? n : "home"; }
-window.addEventListener("hashchange", () => animateView(currentView()));
-
-show();
-animateView(currentView());
+// Header: a hairline once the page moves, hides on the way down, back on the way up; the nav word for the section in view
+const nav = $("#nav"), links = $$(".nav__links a");
+let lastY = scrollY;
+const sections = links.map(a => $(a.getAttribute("href")));
+function onScroll() {
+  const y = scrollY;
+  nav.classList.toggle("is-scrolled", y > 8);
+  if (!menu.classList.contains("is-open")) nav.classList.toggle("is-hidden", y > innerHeight * 0.6 && y > lastY + 2);
+  if (y < lastY - 2) nav.classList.remove("is-hidden");
+  lastY = y;
+  const mid = innerHeight * 0.35;
+  let cur = -1;
+  sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= mid) cur = i; });
+  links.forEach((a, i) => i === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 </script>
+<!-- the two scroll moments (word-highlight in About, photo-chapters in "How the day goes"), from tasteskill, MIT -->
+<script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>
